@@ -1,0 +1,66 @@
+
+[
+  {
+    "id": 1,
+    "name": "Cestoviny s paradajkovou omáčkou",
+    "emoji": "🍝",
+    "description": "Rýchla klasika na každý deň.",
+    "time": 25,
+    "popularity": 90,
+    "ingredients": ["cestoviny", "paradajky", "cesnak", "olivový olej", "bazalka"],
+    "allergens": ["lepok"],
+    "tags": ["vegetariánske", "vegánske"],
+    "steps": [
+      "Uvar cestoviny podľa návodu.",
+      "Na oleji opeč cesnak a pridaj paradajky.",
+      "Varte omáčku 15 minút a zmiešaj s cestovinami."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Tofu miešanica",
+    "emoji": "🍳",
+    "description": "Vegánska alternatíva k praženici.",
+    "time": 15,
+    "popularity": 70,
+    "ingredients": ["tofu", "kurkuma", "cibuľa", "olej", "soľ"],
+    "allergens": ["sója"],
+    "tags": ["vegánske", "vegetariánske", "bezlepkové"],
+    "steps": [
+      "Na oleji speň cibuľu.",
+      "Pridaj rozdrobené tofu a kurkumu.",
+      "Osoľ a opekaj 8 minút."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Kuracie rizoto",
+    "emoji": "🍚",
+    "description": "Sýte jedlo z jedného hrnca.",
+    "time": 40,
+    "popularity": 85,
+    "ingredients": ["ryža", "kuracie mäso", "cibuľa", "vývar", "parmezán"],
+    "allergens": ["laktóza"],
+    "tags": ["bezlepkové"],
+    "steps": [
+      "Opeč mäso s cibuľou.",
+      "Pridaj ryžu a postupne prilievaj vývar.",
+      "Na záver vmiešaj parmezán."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Ovsená kaša s ovocím",
+    "emoji": "🥣",
+    "description": "Zdravé raňajky za 10 minút.",
+    "time": 10,
+    "popularity": 60,
+    "ingredients": ["ovsené vločky", "mlieko", "banán", "med"],
+    "allergens": ["laktóza", "lepok"],
+    "tags": ["vegetariánske"],
+    "steps": [
+      "Vločky uvar v mlieku.",
+      "Pridaj nakrájaný banán a med."
+    ]
+  }
+]

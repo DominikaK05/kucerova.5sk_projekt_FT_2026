@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRecipesStore } from '@/stores/recipes'
+
+const props = defineProps<{ id: string }>()
+const store = useRecipesStore()
+const recipe = computed(() => store.getById(Number(props.id)))
+</script>
+
+<template>
+  <article v-if="recipe">
+    <RouterLink to="/recipes" class="back">← Späť na recepty</RouterLink>
+
+    <div class="detail-title">
+      <span class="detail-emoji">{{ recipe.emoji }}</span>
+      <div>
+        <h1>{{ recipe.name }}</h1>
+        <p class="muted">{{ recipe.description }} · ⏱ {{ recipe.time }} min</p>
+      </div>
+    </div>
+
+    <div class="badges detail-badges">
+      <span v-for="t in recipe.tags" :key="t" class="badge">{{ t }}</span>
+      <span v-for="a in recipe.allergens" :key="a" class="badge warn">⚠️ {{ a }}</span>
+    </div>
+
+    <div class="columns">
+      <section class="box">
+        <h2>Suroviny</h2>
+        <ul>
+          <li v-for="i in recipe.ingredients" :key="i">{{ i }}</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>Postup</h2>
+        <ol>
+          <li v-for="(s, index) in recipe.steps" :key="index">{{ s }}</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <p v-else>Recept sa nenašiel.</p>
+</template>
