@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import SideBar from '@/components/SideBar.vue'
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
 </script>
 
 <template>
@@ -12,6 +15,10 @@ import SideBar from '@/components/SideBar.vue'
         <RouterLink to="/recipes">Recepty</RouterLink>
         <RouterLink to="/pantry">Špajza</RouterLink>
         <RouterLink to="/articles">Blog</RouterLink>
+        <RouterLink v-if="!auth.isLoggedIn" to="/login">Prihlásiť sa</RouterLink>
+          <button v-else class="nav-logout" @click="auth.logout()">
+            Odhlásiť ({{ auth.username }})
+          </button>
       </nav>
     </div>
   </header>

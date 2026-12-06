@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useArticlesStore } from '@/stores/articles'
 import FavoriteButton from '@/components/FavoriteButton.vue'
+import CommentSection from '@/components/CommentSection.vue'
 
 const props = defineProps<{ id: string }>()
 const store = useArticlesStore()
@@ -11,8 +12,8 @@ const article = computed(() => store.getById(Number(props.id)))
 <template>
   <article v-if="article" class="article-detail">
     <div class="detail-top">
-        <RouterLink to="/articles" class="back">← Späť na články</RouterLink>
-        <FavoriteButton type="article" :id="article.id" />
+      <RouterLink to="/articles" class="back">← Späť na články</RouterLink>
+      <FavoriteButton type="article" :id="article.id" />
     </div>
 
     <div class="article-header">
@@ -27,6 +28,8 @@ const article = computed(() => store.getById(Number(props.id)))
     <p v-for="(p, index) in article.content" :key="index" class="article-paragraph">
       {{ p }}
     </p>
+
+    <CommentSection type="article" :id="article.id" />
   </article>
 
   <p v-else>Článok sa nenašiel.</p>

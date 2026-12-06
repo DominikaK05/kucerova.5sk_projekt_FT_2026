@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { useRecipesStore } from '@/stores/recipes'
 import { useArticlesStore } from '@/stores/articles'
+import { useAuthStore } from '@/stores/auth'
 import RecipeCard from '@/components/RecipeCard.vue'
 import ArticleCard from '@/components/ArticleCard.vue'
 
 const recipesStore = useRecipesStore()
 const articlesStore = useArticlesStore()
+const auth = useAuthStore()
 </script>
 
 <template>
   <section class="hero">
-    <h1>Čo dnes uvaríme?</h1>
+    <h1 v-if="auth.isLoggedIn">Ahoj, {{ auth.username }}! Čo dnes uvaríme?</h1>
+    <h1 v-else>Čo dnes uvaríme?</h1>
     <p>Recepty podľa tvojich obmedzení a toho, čo máš doma.</p>
   </section>
 

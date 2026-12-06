@@ -1,19 +1,29 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
-import { useHistoryStore } from '@/stores/history'
 import { useRecipesStore } from '@/stores/recipes'
+import { useHistoryStore } from '@/stores/history'
 import FavoriteButton from '@/components/FavoriteButton.vue'
+import CommentSection from '@/components/CommentSection.vue'
 
 const props = defineProps<{ id: string }>()
 const store = useRecipesStore()
+const history = useHistoryStore()
+
 const recipe = computed(() => store.getById(Number(props.id)))
+
+// zapíše recept do histórie pri otvorení (aj pri zmene id v adrese)
+watch(
+  () => props.id,
+  (id) => history.addRecipe(Number(id)),
+  { immediate: true },
+)
 </script>
 
 <template>
   <article v-if="recipe">
     <div class="detail-top">
-        <RouterLink to="/recipes" class="back">← Späť na recepty</RouterLink>
-        <FavoriteButton type="recipe" :id="recipe.id" />
+      <RouterLink to="/recipes" class="back">← Späť na recepty</RouterLink>
+      <FavoriteButton type="recipe" :id="recipe.id" />
     </div>
 
     <div class="detail-title">
@@ -44,6 +54,8 @@ const recipe = computed(() => store.getById(Number(props.id)))
         </ol>
       </section>
     </div>
+
+    <CommentSection type="recipe" :id="recipe.id" />
   </article>
 
   <p v-else>Recept sa nenašiel.</p>

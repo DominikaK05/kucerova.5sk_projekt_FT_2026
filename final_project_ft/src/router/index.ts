@@ -8,6 +8,7 @@ import PantryView from '@/views/PantryView.vue'
 import FavoritesView from '@/views/FavoritesView.vue'
 import HistoryView from '@/views/HistoryView.vue'
 import ProfileView from '@/views/ProfileView.vue'
+import LoginView from '@/views/LoginView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -21,6 +22,7 @@ const router = createRouter({
     { path: '/favorites', name: 'favorites', component: FavoritesView },
     { path: '/history', name: 'history', component: HistoryView },
     { path: '/profile', name: 'profile', component: ProfileView },
+    { path: '/login', name: 'login', component: LoginView },
   ],
 })
 
