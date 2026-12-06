@@ -17,6 +17,11 @@ defineProps<{ recipe: Recipe }>()
       <div class="badges">
         <span v-for="t in recipe.tags" :key="t" class="badge">{{ t }}</span>
       </div>
+          <div class="badges">
+        <span v-for="t in recipe.tags" :key="t" class="badge">{{ t }}</span>
+      </div>
+
+      <slot />
     </RouterLink>
 
     <FavoriteButton type="recipe" :id="recipe.id" />

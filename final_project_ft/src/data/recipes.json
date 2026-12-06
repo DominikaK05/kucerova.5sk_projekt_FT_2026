@@ -1,4 +1,3 @@
-
 [
   {
     "id": 1,
@@ -23,9 +22,9 @@
     "description": "Vegánska alternatíva k praženici.",
     "time": 15,
     "popularity": 70,
-    "ingredients": ["tofu", "kurkuma", "cibuľa", "olej", "soľ"],
+    "ingredients": ["tofu", "kurkuma", "cibuľa", "olej"],
     "allergens": ["sója"],
-    "tags": ["vegánske", "vegetariánske", "bezlepkové"],
+    "tags": ["vegánske", "vegetariánske", "bezlepkové", "vysokobielkovinové"],
     "steps": [
       "Na oleji speň cibuľu.",
       "Pridaj rozdrobené tofu a kurkumu.",
@@ -41,7 +40,7 @@
     "popularity": 85,
     "ingredients": ["ryža", "kuracie mäso", "cibuľa", "vývar", "parmezán"],
     "allergens": ["laktóza"],
-    "tags": ["bezlepkové"],
+    "tags": ["bezlepkové", "vysokobielkovinové", "nízky obsah vlákniny"],
     "steps": [
       "Opeč mäso s cibuľou.",
       "Pridaj ryžu a postupne prilievaj vývar.",
@@ -61,6 +60,101 @@
     "steps": [
       "Vločky uvar v mlieku.",
       "Pridaj nakrájaný banán a med."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Omeleta so syrom",
+    "emoji": "🧀",
+    "description": "Rýchle a sýte, hotové za chvíľu.",
+    "time": 10,
+    "popularity": 75,
+    "ingredients": ["vajcia", "syr", "maslo"],
+    "allergens": ["vajcia", "laktóza"],
+    "tags": ["vegetariánske", "bezlepkové", "vysokobielkovinové", "nízkosacharidové", "nízky obsah vlákniny"],
+    "steps": [
+      "Rozšľahaj vajcia a osoľ.",
+      "Na masle ich opeč z oboch strán.",
+      "Posyp syrom a preložením zatvor."
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Šošovicová polievka",
+    "emoji": "🍲",
+    "description": "Hrejivá polievka, ktorá zasýti.",
+    "time": 35,
+    "popularity": 65,
+    "ingredients": ["červená šošovica", "mrkva", "cibuľa", "cesnak", "kurkuma", "olivový olej"],
+    "allergens": [],
+    "tags": ["vegánske", "vegetariánske", "bezlepkové", "vysokobielkovinové"],
+    "steps": [
+      "Na oleji speň cibuľu s cesnakom.",
+      "Pridaj mrkvu, šošovicu, kurkumu a zalej vodou.",
+      "Varte 25 minút a rozmixuj podľa chuti."
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Kuracie s ryžou a citrónom",
+    "emoji": "🍗",
+    "description": "Jednoduchý obed bez zbytočných komplikácií.",
+    "time": 30,
+    "popularity": 80,
+    "ingredients": ["kuracie mäso", "ryža", "olivový olej", "cesnak", "citrón"],
+    "allergens": [],
+    "tags": ["bezlepkové", "vysokobielkovinové", "nízky obsah vlákniny"],
+    "steps": [
+      "Mäso potri olejom, cesnakom a citrónom.",
+      "Opekaj 15 minút do zlatista.",
+      "Podávaj s uvarenou ryžou."
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Zemiaková kaša s vajíčkom",
+    "emoji": "🥔",
+    "description": "Domáca klasika, ktorá nikdy nesklame.",
+    "time": 25,
+    "popularity": 55,
+    "ingredients": ["zemiaky", "mlieko", "maslo", "vajcia"],
+    "allergens": ["laktóza", "vajcia"],
+    "tags": ["vegetariánske", "bezlepkové", "nízky obsah vlákniny"],
+    "steps": [
+      "Zemiaky uvar a pomelie.",
+      "Vmiešaj mlieko a maslo.",
+      "Pridaj vajíčko na tvrdo."
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Cícerová tortilla",
+    "emoji": "🌯",
+    "description": "Rýchly vegánsky wrap z toho, čo máš doma.",
+    "time": 10,
+    "popularity": 68,
+    "ingredients": ["cícer", "citrón", "cesnak", "olivový olej", "tortilla"],
+    "allergens": ["lepok"],
+    "tags": ["vegánske", "vegetariánske"],
+    "steps": [
+      "Cícer rozmixuj s citrónom, cesnakom a olejom.",
+      "Nátierku natri na tortillu.",
+      "Zrolku a podávaj."
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Losos s citrónom",
+    "emoji": "🐟",
+    "description": "Zdravá večera hotová za 20 minút.",
+    "time": 20,
+    "popularity": 72,
+    "ingredients": ["losos", "citrón", "olivový olej", "cesnak"],
+    "allergens": ["ryby"],
+    "tags": ["bezlepkové", "vysokobielkovinové", "nízkosacharidové"],
+    "steps": [
+      "Lososa potri olejom, cesnakom a citrónom.",
+      "Piekol ho 15 minút na 200 °C."
     ]
   }
 ]

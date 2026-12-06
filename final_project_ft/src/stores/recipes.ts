@@ -21,9 +21,16 @@ export const useRecipesStore = defineStore('recipes', () => {
     ),
   )
 
+  // všetky suroviny zo všetkých receptov, bez duplicít (návrhy v špajzi)
+  const allIngredients = computed(() =>
+    [...new Set(recipes.value.flatMap((r) => r.ingredients))].sort((a, b) =>
+      a.localeCompare(b, 'sk'),
+    ),
+  )
+
   function getById(id: number) {
     return recipes.value.find((r) => r.id === id)
   }
 
-  return { recipes, topRecipes, safeRecipes, getById }
+  return { recipes, topRecipes, safeRecipes, allIngredients, getById }
 })
