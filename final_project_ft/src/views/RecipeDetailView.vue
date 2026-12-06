@@ -4,6 +4,8 @@ import { useRecipesStore } from '@/stores/recipes'
 import { useHistoryStore } from '@/stores/history'
 import FavoriteButton from '@/components/FavoriteButton.vue'
 import CommentSection from '@/components/CommentSection.vue'
+import RecipeImage from '@/components/RecipeImage.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps<{ id: string }>()
 const store = useRecipesStore()
@@ -26,17 +28,23 @@ watch(
       <FavoriteButton type="recipe" :id="recipe.id" />
     </div>
 
-    <div class="detail-title">
-      <span class="detail-emoji">{{ recipe.emoji }}</span>
-      <div>
-        <h1>{{ recipe.name }}</h1>
-        <p class="muted">{{ recipe.description }} · ⏱ {{ recipe.time }} min</p>
-      </div>
+    <RecipeImage :recipe-id="recipe.id" :alt="recipe.name" class="recipe-image-wide" />
+
+    <div class="detail-heading">
+      <h1>{{ recipe.name }}</h1>
+      <p class="muted">{{ recipe.description }}</p>
+      <p class="detail-time">
+        <AppIcon name="schedule" class="inline-icon" />
+        {{ recipe.time }} min
+      </p>
     </div>
 
     <div class="badges detail-badges">
       <span v-for="t in recipe.tags" :key="t" class="badge">{{ t }}</span>
-      <span v-for="a in recipe.allergens" :key="a" class="badge warn">⚠️ {{ a }}</span>
+      <span v-for="a in recipe.allergens" :key="a" class="badge warn">
+        <AppIcon name="warning" class="inline-icon" />
+        {{ a }}
+      </span>
     </div>
 
     <div class="columns">
@@ -54,6 +62,21 @@ watch(
         </ol>
       </section>
     </div>
+
+    <p v-if="recipe.source" class="recipe-source">
+      <AppIcon name="link" class="inline-icon" />
+      Zdroj:
+      <template v-if="recipe.source.author">{{ recipe.source.author }}, </template>
+      <a
+        v-if="recipe.source.url"
+        :href="recipe.source.url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ recipe.source.site }}
+      </a>
+      <template v-else>{{ recipe.source.site }}</template>
+    </p>
 
     <CommentSection type="recipe" :id="recipe.id" />
   </article>

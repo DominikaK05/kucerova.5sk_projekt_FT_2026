@@ -28,7 +28,7 @@ const average = computed(() => {
 
 function addComment(payload: { text: string; rating: number }) {
   if (auth.username) {
-    comments.add(props.type, props.id, auth.username, payload.text, payload.rating)
+    comments.add(props.type, props.id, auth.username, payload.text, payload.rating, auth.avatar)
   }
 }
 </script>

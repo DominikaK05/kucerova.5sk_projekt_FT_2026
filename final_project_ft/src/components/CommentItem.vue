@@ -2,6 +2,7 @@
 import type { Comment } from '@/stores/comments'
 import AppIcon from '@/components/AppIcon.vue'
 import StarRating from '@/components/StarRating.vue'
+import UserAvatar from '@/components/UserAvatar.vue'
 
 defineProps<{
   comment: Comment
@@ -15,7 +16,7 @@ const emit = defineEmits<{
 
 <template>
   <div class="comment">
-    <div class="comment-avatar">{{ comment.author.charAt(0).toUpperCase() }}</div>
+    <UserAvatar :src="comment.avatar" size="md" />
 
     <div class="comment-body">
       <div class="comment-head">

@@ -8,6 +8,7 @@ import IngredientInput from '@/components/IngredientInput.vue'
 import RecipeCard from '@/components/RecipeCard.vue'
 import MatchIndicator from '@/components/MatchIndicator.vue'
 import CheckboxGroup from '@/components/CheckboxGroup.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 type SortKey = 'match' | 'missing' | 'time' | 'popularity'
 
@@ -99,18 +100,22 @@ const results = computed(() => {
       @add="pantry.add($event)"
       @remove="pantry.remove($event)"
     />
-    <button v-if="pantry.items.length" class="btn btn-secondary" @click="pantry.clear()">
+    <button v-if="pantry.items.length" class="btn btn-secondary btn-icon" @click="pantry.clear()">
+      <AppIcon name="delete_sweep" />
       Vymazať všetko
     </button>
   </div>
 
   <div class="pantry-toolbar">
-    <button class="btn btn-secondary" @click="showFilters = !showFilters">
-      Filtrovať {{ showFilters ? '▴' : '▾' }}
+    <button class="btn btn-secondary btn-icon" @click="showFilters = !showFilters">
+      <AppIcon name="tune" />
+      Filtrovať
       <span v-if="activeFilters" class="filter-count">{{ activeFilters }}</span>
+      <AppIcon :name="showFilters ? 'expand_less' : 'expand_more'" />
     </button>
 
     <label class="pantry-sort">
+      <AppIcon name="swap_vert" />
       Zoradiť:
       <select v-model="sortBy">
         <option value="match">Najlepšia zhoda</option>
@@ -146,7 +151,7 @@ const results = computed(() => {
   </section>
 
   <p v-if="pantry.items.length === 0" class="empty">
-    Zatiaľ si nepridala žiadnu surovinu. Začni písať do políčka vyššie. 🥕
+    Zatiaľ si nepridala žiadnu surovinu. Začni písať do políčka vyššie.
   </p>
 
   <template v-else>

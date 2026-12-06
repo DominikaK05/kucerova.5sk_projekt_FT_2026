@@ -5,6 +5,7 @@ import { useRecipesStore } from '@/stores/recipes'
 import { useArticlesStore } from '@/stores/articles'
 import RecipeCard from '@/components/RecipeCard.vue'
 import ArticleCard from '@/components/ArticleCard.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const favorites = useFavoritesStore()
 const recipesStore = useRecipesStore()
@@ -22,7 +23,9 @@ const favoriteArticles = computed(() =>
   <h1>Obľúbené</h1>
 
   <p v-if="favorites.totalCount === 0" class="empty">
-    Zatiaľ nemáš nič uložené. Klikni na 🤍 pri recepte alebo článku.
+    Zatiaľ nemáš nič uložené. Klikni na
+    <AppIcon name="favorite" class="inline-icon" />
+    pri recepte alebo článku.
   </p>
 
   <template v-else>

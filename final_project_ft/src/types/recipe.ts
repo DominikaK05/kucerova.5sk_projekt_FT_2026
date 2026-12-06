@@ -1,3 +1,9 @@
+export interface RecipeSource {
+  author?: string
+  site: string
+  url?: string
+}
+
 export interface Recipe {
   id: number
   name: string
@@ -9,4 +15,5 @@ export interface Recipe {
   allergens: string[]
   tags: string[]
   steps: string[]
+  source?: RecipeSource
 }

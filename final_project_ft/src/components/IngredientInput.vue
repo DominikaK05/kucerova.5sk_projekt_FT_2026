@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import IngredientChip from '@/components/IngredientChip.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const props = defineProps<{
   selected: string[]
@@ -77,7 +78,8 @@ function onBackspace() {
     <ul v-if="focused && (matches.length > 0 || canAddCustom)" class="ingredient-dropdown">
       <li v-for="m in matches" :key="m" @mousedown.prevent="choose(m)">{{ m }}</li>
       <li v-if="canAddCustom" class="ingredient-add" @mousedown.prevent="choose(normalized)">
-        ＋ Pridať „{{ normalized }}“
+        <AppIcon name="add" class="inline-icon" />
+        Pridať „{{ normalized }}“
       </li>
     </ul>
   </div>

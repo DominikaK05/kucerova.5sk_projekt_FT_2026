@@ -8,6 +8,7 @@ export interface Comment {
   type: CommentTarget
   targetId: number
   author: string
+  avatar?: string | null
   text: string
   rating?: number
   date: string
@@ -51,6 +52,7 @@ export const useCommentsStore = defineStore(
       author: string,
       text: string,
       rating: number,
+      avatar: string | null = null,
     ) {
       const nextId = items.value.reduce((max, c) => Math.max(max, c.id), 0) + 1
       items.value.push({
@@ -58,6 +60,7 @@ export const useCommentsStore = defineStore(
         type,
         targetId,
         author,
+        avatar,
         text,
         rating,
         date: new Date().toISOString().slice(0, 10),
@@ -68,7 +71,14 @@ export const useCommentsStore = defineStore(
       items.value = items.value.filter((c) => c.id !== id)
     }
 
-    return { items, forTarget, add, remove }
+    // po zmene mena v profile prepíše autora aj pri starých komentároch
+    function renameAuthor(oldName: string, newName: string) {
+      items.value.forEach((c) => {
+        if (c.author === oldName) c.author = newName
+      })
+    }
+
+    return { items, forTarget, add, remove, renameAuthor }
   },
   { persist: true },
 )

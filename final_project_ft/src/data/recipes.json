@@ -29,7 +29,12 @@
       "Na oleji speň cibuľu.",
       "Pridaj rozdrobené tofu a kurkumu.",
       "Osoľ a opekaj 8 minút."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 3,
@@ -45,7 +50,12 @@
       "Opeč mäso s cibuľou.",
       "Pridaj ryžu a postupne prilievaj vývar.",
       "Na záver vmiešaj parmezán."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 4,
@@ -60,7 +70,12 @@
     "steps": [
       "Vločky uvar v mlieku.",
       "Pridaj nakrájaný banán a med."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 5,
@@ -76,7 +91,12 @@
       "Rozšľahaj vajcia a osoľ.",
       "Na masle ich opeč z oboch strán.",
       "Posyp syrom a preložením zatvor."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 6,
@@ -92,7 +112,12 @@
       "Na oleji speň cibuľu s cesnakom.",
       "Pridaj mrkvu, šošovicu, kurkumu a zalej vodou.",
       "Varte 25 minút a rozmixuj podľa chuti."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 7,
@@ -108,7 +133,12 @@
       "Mäso potri olejom, cesnakom a citrónom.",
       "Opekaj 15 minút do zlatista.",
       "Podávaj s uvarenou ryžou."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 8,
@@ -124,7 +154,12 @@
       "Zemiaky uvar a pomelie.",
       "Vmiešaj mlieko a maslo.",
       "Pridaj vajíčko na tvrdo."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 9,
@@ -140,7 +175,12 @@
       "Cícer rozmixuj s citrónom, cesnakom a olejom.",
       "Nátierku natri na tortillu.",
       "Zrolku a podávaj."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   },
   {
     "id": 10,
@@ -155,6 +195,11 @@
     "steps": [
       "Lososa potri olejom, cesnakom a citrónom.",
       "Piekol ho 15 minút na 200 °C."
-    ]
+    ],
+    "source": {
+    "author": "Meno Priezvisko",
+    "site": "Názov webu",
+    "url": "https://www.priklad.sk/recept"
+    }
   }
 ]

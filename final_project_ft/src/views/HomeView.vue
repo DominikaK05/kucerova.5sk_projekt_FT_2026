@@ -2,12 +2,17 @@
 import { useRecipesStore } from '@/stores/recipes'
 import { useArticlesStore } from '@/stores/articles'
 import { useAuthStore } from '@/stores/auth'
+import factsData from '@/data/facts.json'
+import type { Fact } from '@/types/fact'
 import RecipeCard from '@/components/RecipeCard.vue'
 import ArticleCard from '@/components/ArticleCard.vue'
+import FactCarousel from '@/components/FactCarousel.vue'
 
 const recipesStore = useRecipesStore()
 const articlesStore = useArticlesStore()
 const auth = useAuthStore()
+
+const facts = factsData as Fact[]
 </script>
 
 <template>
@@ -21,6 +26,8 @@ const auth = useAuthStore()
   <div class="grid">
     <RecipeCard v-for="r in recipesStore.topRecipes" :key="r.id" :recipe="r" />
   </div>
+
+  <FactCarousel :facts="facts" />
 
   <div class="home-section-head">
     <h2>Z nášho blogu</h2>

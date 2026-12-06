@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppIcon from '@/components/AppIcon.vue'
+
 defineProps<{
   have: number
   total: number
@@ -13,6 +15,9 @@ defineProps<{
     </div>
     <p class="match-text">Máš {{ have }} z {{ total }} surovín</p>
     <p v-if="missing.length" class="match-missing">Chýba: {{ missing.join(', ') }}</p>
-    <p v-else class="match-complete">✅ Máš všetko!</p>
+    <p v-else class="match-complete">
+      <AppIcon name="check_circle" filled class="inline-icon" />
+      Máš všetko!
+    </p>
   </div>
 </template>
