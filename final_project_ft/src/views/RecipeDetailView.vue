@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
+import { useHistoryStore } from '@/stores/history'
 import { useRecipesStore } from '@/stores/recipes'
+import FavoriteButton from '@/components/FavoriteButton.vue'
 
 const props = defineProps<{ id: string }>()
 const store = useRecipesStore()
@@ -9,7 +11,10 @@ const recipe = computed(() => store.getById(Number(props.id)))
 
 <template>
   <article v-if="recipe">
-    <RouterLink to="/recipes" class="back">← Späť na recepty</RouterLink>
+    <div class="detail-top">
+        <RouterLink to="/recipes" class="back">← Späť na recepty</RouterLink>
+        <FavoriteButton type="recipe" :id="recipe.id" />
+    </div>
 
     <div class="detail-title">
       <span class="detail-emoji">{{ recipe.emoji }}</span>

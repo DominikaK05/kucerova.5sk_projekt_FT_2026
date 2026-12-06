@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import SideBar from '@/components/SideBar.vue'
 </script>
 
 <template>
@@ -10,12 +11,16 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink to="/">Domov</RouterLink>
         <RouterLink to="/recipes">Recepty</RouterLink>
         <RouterLink to="/pantry">Špajza</RouterLink>
-        <RouterLink to="/profile">Profil</RouterLink>
+        <RouterLink to="/articles">Blog</RouterLink>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <RouterView />
-  </main>
+  <div class="app-body">
+    <SideBar />
+
+    <main class="container">
+      <RouterView />
+    </main>
+  </div>
 </template>

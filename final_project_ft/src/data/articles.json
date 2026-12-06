@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Ako začať s bezlepkovým varením",
+    "emoji": "🌾",
+    "excerpt": "Čo vymeniť v špajzi a na čo si dať pozor pri nákupe.",
+    "category": "Tipy",
+    "author": "Mia Kováčová",
+    "date": "2026-11-28",
+    "readTime": 4,
+    "content": [
+      "Prechod na bezlepkovú stravu nemusí znamenať, že sa musíš vzdať obľúbených jedál. Základom je vedieť, kde sa lepok skrýva.",
+      "Okrem pšenice, jačmeňa a raže sa lepok často objavuje aj v omáčkach, instantných polievkach či korenie zmesiach. Vždy preto čítaj zloženie na obale.",
+      "Ako náhradu môžeš použiť ryžu, pohánku, proso, quinou alebo bezlepkové cestoviny. Pri pečení pomôžu zmesi múk, napríklad ryžová, kukuričná a zemiaková."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "5 rýchlych večerí do 20 minút",
+    "emoji": "⏱️",
+    "excerpt": "Keď nemáš čas ani chuť, tieto nápady ťa zachránia.",
+    "category": "Rýchle varenie",
+    "author": "Tomáš Baláž",
+    "date": "2026-11-20",
+    "readTime": 3,
+    "content": [
+      "Rýchla večera nemusí byť nudná. Stačí mať doma pár základných surovín a vedieť ich spojiť.",
+      "Skús cestoviny s cesnakom a olejom, miešanicu z tofu, omeletu so zeleninou, wrap s hummusom alebo ryžu so zeleninou a vajíčkom.",
+      "Veľa času ušetríš, ak si suroviny pripravíš vopred. Napríklad uvarená ryža vydrží v chladničke aj tri dni."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Čo robiť, keď máš doma len pár surovín",
+    "emoji": "🥫",
+    "excerpt": "Ako vyčarovať jedlo z toho, čo ti zostalo v špajzi.",
+    "category": "Špajza",
+    "author": "Mia Kováčová",
+    "date": "2026-11-12",
+    "readTime": 5,
+    "content": [
+      "Prázdna chladnička neznamená, že nemáš čo jesť. Dobrý základ špajze sú cestoviny, ryža, strukoviny, konzervy a korenie.",
+      "Začni tým, čo sa pokazí ako prvé, a dopĺňaj to tým, čo vydrží dlhšie. Z jednej cibule, konzervy paradajok a cestovín vznikne plnohodnotné jedlo.",
+      "V našej aplikácii môžeš zadať, čo máš doma, a ukáže ti recepty, ktoré z toho vieš uvariť."
+    ]
+  }
+]
