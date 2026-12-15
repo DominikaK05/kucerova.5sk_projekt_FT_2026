@@ -4,7 +4,7 @@ import articlesData from '@/data/articles.json'
 import type { Article } from '@/types/article'
 
 export const useArticlesStore = defineStore('articles', () => {
-  const articles = ref<Article[]>(articlesData as Article[])
+  const articles = ref<Article[]>(articlesData as unknown as Article[])
 
   // najnovšie články (podľa dátumu)
   const latestArticles = computed(() =>

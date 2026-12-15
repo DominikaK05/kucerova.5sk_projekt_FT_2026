@@ -1,24 +1,55 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import SideBar from '@/components/SideBar.vue'
+import { ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import SideBar from '@/components/SideBar.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const auth = useAuthStore()
+const route = useRoute()
+const router = useRouter()
+
+const menuOpen = ref(false)
+
+// menu sa zatvorí po prechode na inú stránku
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
+
+function logout() {
+  auth.logout()
+  menuOpen.value = false
+
+  // ak je stránka chránená, vrátime sa na úvod
+  if (route.meta.requiresAuth) router.push('/')
+}
 </script>
 
 <template>
   <header class="header">
     <div class="header-inner">
+      <button
+        class="burger"
+        :aria-label="menuOpen ? 'Zavrieť menu' : 'Otvoriť menu'"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = !menuOpen"
+      >
+        <AppIcon :name="menuOpen ? 'close' : 'menu'" />
+      </button>
+
       <RouterLink to="/" class="logo">LOGO</RouterLink>
-      <nav class="nav">
+
+      <nav class="nav" :class="{ open: menuOpen }">
         <RouterLink to="/">Domov</RouterLink>
         <RouterLink to="/recipes">Recepty</RouterLink>
         <RouterLink to="/pantry">Špajza</RouterLink>
         <RouterLink to="/articles">Blog</RouterLink>
+
         <RouterLink v-if="!auth.isLoggedIn" to="/login">Prihlásiť sa</RouterLink>
-          <button v-else class="nav-logout" @click="auth.logout()">
-            Odhlásiť ({{ auth.username }})
-          </button>
+        <button v-else class="nav-logout" @click="logout">Odhlásiť ({{ auth.username }})</button>
       </nav>
     </div>
   </header>

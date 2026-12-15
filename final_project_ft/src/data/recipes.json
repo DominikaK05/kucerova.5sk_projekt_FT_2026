@@ -6,6 +6,8 @@
     "description": "Rýchla klasika na každý deň.",
     "time": 25,
     "popularity": 90,
+    "category": "hlavné jedlá",
+    "tastes": ["slané", "umami"],
     "ingredients": ["cestoviny", "paradajky", "cesnak", "olivový olej", "bazalka"],
     "allergens": ["lepok"],
     "tags": ["vegetariánske", "vegánske"],
@@ -22,6 +24,8 @@
     "description": "Vegánska alternatíva k praženici.",
     "time": 15,
     "popularity": 70,
+    "category": "raňajky",
+    "tastes": ["slané", "umami"],
     "ingredients": ["tofu", "kurkuma", "cibuľa", "olej"],
     "allergens": ["sója"],
     "tags": ["vegánske", "vegetariánske", "bezlepkové", "vysokobielkovinové"],
@@ -29,12 +33,7 @@
       "Na oleji speň cibuľu.",
       "Pridaj rozdrobené tofu a kurkumu.",
       "Osoľ a opekaj 8 minút."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 3,
@@ -43,6 +42,8 @@
     "description": "Sýte jedlo z jedného hrnca.",
     "time": 40,
     "popularity": 85,
+    "category": "hlavné jedlá",
+    "tastes": ["slané", "umami"],
     "ingredients": ["ryža", "kuracie mäso", "cibuľa", "vývar", "parmezán"],
     "allergens": ["laktóza"],
     "tags": ["bezlepkové", "vysokobielkovinové", "nízky obsah vlákniny"],
@@ -50,12 +51,7 @@
       "Opeč mäso s cibuľou.",
       "Pridaj ryžu a postupne prilievaj vývar.",
       "Na záver vmiešaj parmezán."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 4,
@@ -64,18 +60,15 @@
     "description": "Zdravé raňajky za 10 minút.",
     "time": 10,
     "popularity": 60,
+    "category": "raňajky",
+    "tastes": ["sladké"],
     "ingredients": ["ovsené vločky", "mlieko", "banán", "med"],
     "allergens": ["laktóza", "lepok"],
     "tags": ["vegetariánske"],
     "steps": [
       "Vločky uvar v mlieku.",
       "Pridaj nakrájaný banán a med."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 5,
@@ -84,6 +77,8 @@
     "description": "Rýchle a sýte, hotové za chvíľu.",
     "time": 10,
     "popularity": 75,
+    "category": "raňajky",
+    "tastes": ["slané"],
     "ingredients": ["vajcia", "syr", "maslo"],
     "allergens": ["vajcia", "laktóza"],
     "tags": ["vegetariánske", "bezlepkové", "vysokobielkovinové", "nízkosacharidové", "nízky obsah vlákniny"],
@@ -91,12 +86,7 @@
       "Rozšľahaj vajcia a osoľ.",
       "Na masle ich opeč z oboch strán.",
       "Posyp syrom a preložením zatvor."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 6,
@@ -105,6 +95,8 @@
     "description": "Hrejivá polievka, ktorá zasýti.",
     "time": 35,
     "popularity": 65,
+    "category": "polievky",
+    "tastes": ["slané"],
     "ingredients": ["červená šošovica", "mrkva", "cibuľa", "cesnak", "kurkuma", "olivový olej"],
     "allergens": [],
     "tags": ["vegánske", "vegetariánske", "bezlepkové", "vysokobielkovinové"],
@@ -112,12 +104,7 @@
       "Na oleji speň cibuľu s cesnakom.",
       "Pridaj mrkvu, šošovicu, kurkumu a zalej vodou.",
       "Varte 25 minút a rozmixuj podľa chuti."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 7,
@@ -126,6 +113,8 @@
     "description": "Jednoduchý obed bez zbytočných komplikácií.",
     "time": 30,
     "popularity": 80,
+    "category": "hlavné jedlá",
+    "tastes": ["slané", "kyslé"],
     "ingredients": ["kuracie mäso", "ryža", "olivový olej", "cesnak", "citrón"],
     "allergens": [],
     "tags": ["bezlepkové", "vysokobielkovinové", "nízky obsah vlákniny"],
@@ -133,12 +122,7 @@
       "Mäso potri olejom, cesnakom a citrónom.",
       "Opekaj 15 minút do zlatista.",
       "Podávaj s uvarenou ryžou."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 8,
@@ -147,6 +131,8 @@
     "description": "Domáca klasika, ktorá nikdy nesklame.",
     "time": 25,
     "popularity": 55,
+    "category": "prílohy",
+    "tastes": ["slané"],
     "ingredients": ["zemiaky", "mlieko", "maslo", "vajcia"],
     "allergens": ["laktóza", "vajcia"],
     "tags": ["vegetariánske", "bezlepkové", "nízky obsah vlákniny"],
@@ -154,12 +140,7 @@
       "Zemiaky uvar a pomelie.",
       "Vmiešaj mlieko a maslo.",
       "Pridaj vajíčko na tvrdo."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+    ]
   },
   {
     "id": 9,
@@ -168,19 +149,16 @@
     "description": "Rýchly vegánsky wrap z toho, čo máš doma.",
     "time": 10,
     "popularity": 68,
+    "category": "občerstvenie",
+    "tastes": ["slané", "kyslé"],
     "ingredients": ["cícer", "citrón", "cesnak", "olivový olej", "tortilla"],
     "allergens": ["lepok"],
     "tags": ["vegánske", "vegetariánske"],
     "steps": [
       "Cícer rozmixuj s citrónom, cesnakom a olejom.",
       "Nátierku natri na tortillu.",
-      "Zrolku a podávaj."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+      "Zroluj a podávaj."
+    ]
   },
   {
     "id": 10,
@@ -189,17 +167,50 @@
     "description": "Zdravá večera hotová za 20 minút.",
     "time": 20,
     "popularity": 72,
+    "category": "hlavné jedlá",
+    "tastes": ["slané", "kyslé", "umami"],
     "ingredients": ["losos", "citrón", "olivový olej", "cesnak"],
     "allergens": ["ryby"],
     "tags": ["bezlepkové", "vysokobielkovinové", "nízkosacharidové"],
     "steps": [
       "Lososa potri olejom, cesnakom a citrónom.",
-      "Piekol ho 15 minút na 200 °C."
-    ],
-    "source": {
-    "author": "Meno Priezvisko",
-    "site": "Názov webu",
-    "url": "https://www.priklad.sk/recept"
-    }
+      "Peč ho 15 minút na 200 °C."
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Palacinky s džemom",
+    "emoji": "🥞",
+    "description": "Sladká klasika, ktorá poteší malých aj veľkých.",
+    "time": 25,
+    "popularity": 78,
+    "category": "dezerty",
+    "tastes": ["sladké"],
+    "ingredients": ["múka", "mlieko", "vajcia", "džem", "maslo"],
+    "allergens": ["lepok", "laktóza", "vajcia"],
+    "tags": ["vegetariánske"],
+    "steps": [
+      "Z múky, mlieka a vajec vymiešaj hladké cesto.",
+      "Na masle upeč tenké palacinky z oboch strán.",
+      "Natri džemom a zroluj."
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Štipľavé čili s fazuľou",
+    "emoji": "🌶️",
+    "description": "Hustá vegánska pochúťka s hrejivou štipkou ostrosti.",
+    "time": 35,
+    "popularity": 74,
+    "category": "hlavné jedlá",
+    "tastes": ["štipľavé", "slané", "umami"],
+    "ingredients": ["fazuľa", "kukurica", "paradajky", "cibuľa", "čili", "cesnak", "olivový olej"],
+    "allergens": [],
+    "tags": ["vegánske", "vegetariánske", "bezlepkové", "vysokobielkovinové"],
+    "steps": [
+      "Na oleji speň cibuľu s cesnakom a čili.",
+      "Pridaj paradajky, fazuľu a kukuricu.",
+      "Varte 25 minút do zhustnutia."
+    ]
   }
 ]

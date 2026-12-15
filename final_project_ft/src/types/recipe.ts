@@ -11,6 +11,8 @@ export interface Recipe {
   description: string
   time: number
   popularity: number
+  category: string
+  tastes: string[]
   ingredients: string[]
   allergens: string[]
   tags: string[]

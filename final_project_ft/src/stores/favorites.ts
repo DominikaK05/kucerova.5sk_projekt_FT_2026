@@ -1,34 +1,50 @@
 import { defineStore } from 'pinia'
-import { ref, computed, type Ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useAuthStore } from '@/stores/auth'
 
 export type FavoriteType = 'recipe' | 'article'
+
+interface UserFavorites {
+  recipeIds: number[]
+  articleIds: number[]
+}
 
 export const useFavoritesStore = defineStore(
   'favorites',
   () => {
-    const recipeIds = ref<number[]>([])
-    const articleIds = ref<number[]>([])
+    const auth = useAuthStore()
 
-    function listFor(type: FavoriteType): Ref<number[]> {
-      return type === 'recipe' ? recipeIds : articleIds
-    }
+    // obľúbené každého účtu zvlášť (podľa jeho id)
+    const byUser = ref<Record<string, UserFavorites>>({})
 
-    function isFavorite(type: FavoriteType, id: number) {
-      return listFor(type).value.includes(id)
-    }
+    const current = computed<UserFavorites>(
+      () => (auth.userId ? byUser.value[auth.userId] : undefined) ?? { recipeIds: [], articleIds: [] },
+    )
 
-    function toggle(type: FavoriteType, id: number) {
-      const list = listFor(type)
-      if (list.value.includes(id)) {
-        list.value = list.value.filter((x) => x !== id)
-      } else {
-        list.value = [...list.value, id]
-      }
-    }
-
+    const recipeIds = computed(() => current.value.recipeIds)
+    const articleIds = computed(() => current.value.articleIds)
     const totalCount = computed(() => recipeIds.value.length + articleIds.value.length)
 
-    return { recipeIds, articleIds, isFavorite, toggle, totalCount }
+    function isFavorite(type: FavoriteType, id: number) {
+      const list = type === 'recipe' ? recipeIds.value : articleIds.value
+      return list.includes(id)
+    }
+
+    // vráti false, ak nie je nikto prihlásený
+    function toggle(type: FavoriteType, id: number): boolean {
+      const uid = auth.userId
+      if (!uid) return false
+
+      const entry = byUser.value[uid] ?? { recipeIds: [], articleIds: [] }
+      const key = type === 'recipe' ? 'recipeIds' : 'articleIds'
+      const list = entry[key]
+
+      entry[key] = list.includes(id) ? list.filter((x) => x !== id) : [...list, id]
+      byUser.value[uid] = { ...entry }
+      return true
+    }
+
+    return { byUser, recipeIds, articleIds, totalCount, isFavorite, toggle }
   },
-  { persist: true },
+  { persist: { key: 'favorites-v2' } },
 )

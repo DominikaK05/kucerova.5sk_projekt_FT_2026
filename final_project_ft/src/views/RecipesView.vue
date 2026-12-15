@@ -1,81 +1,97 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useRecipesStore } from '@/stores/recipes'
-import { useProfileStore } from '@/stores/profile'
-import { ALLERGENS, DIETS } from '@/data/options'
+import { useRecipeFilters } from '@/composables/useRecipeFilters'
+import { useShowMore } from '@/composables/useShowMore'
 import RecipeCard from '@/components/RecipeCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
-import CheckboxGroup from '@/components/CheckboxGroup.vue'
+import FilterPanel from '@/components/FilterPanel.vue'
+import SortSelect from '@/components/SortSelect.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const store = useRecipesStore()
-const profile = useProfileStore()
+const route = useRoute()
 
-// filtre sú lokálne a dostupné pre každého návštevníka
+const SORT_OPTIONS = [
+  { value: 'popularity', label: 'Najobľúbenejšie' },
+  { value: 'time', label: 'Najkratší čas' },
+  { value: 'name', label: 'Podľa názvu (A–Z)' },
+]
+
+const { time, categories, tastes, allergens, diets, nutrition, matches } = useRecipeFilters()
 const search = ref('')
-const maxTime = ref(60)
-const allergens = ref<string[]>([])
-const diets = ref<string[]>([])
+const sortBy = ref('popularity')
 
-// má používateľ v profile niečo uložené?
-const hasProfile = computed(() => profile.allergens.length > 0 || profile.diets.length > 0)
-
-function loadFromProfile() {
-  allergens.value = [...profile.allergens]
-  diets.value = [...profile.diets]
-}
-
-function clearFilters() {
-  search.value = ''
-  maxTime.value = 60
-  allergens.value = []
-  diets.value = []
-}
+// adresa /recipes?kategoria=dezerty vopred vyberie kategóriu
+watch(
+  () => route.query.kategoria,
+  (k) => {
+    categories.value = typeof k === 'string' ? [k] : []
+  },
+  { immediate: true },
+)
 
 const results = computed(() => {
   const q = search.value.trim().toLowerCase()
 
-  return store.recipes.filter(
+  const list = store.recipes.filter(
     (r) =>
-      r.time <= maxTime.value &&
-      !r.allergens.some((a) => allergens.value.includes(a)) &&
-      diets.value.every((d) => r.tags.includes(d)) &&
+      matches(r) &&
       (q === '' ||
         r.name.toLowerCase().includes(q) ||
         r.ingredients.some((i) => i.toLowerCase().includes(q))),
   )
+
+  switch (sortBy.value) {
+    case 'time':
+      list.sort((a, b) => a.time - b.time)
+      break
+    case 'name':
+      list.sort((a, b) => a.name.localeCompare(b.name, 'sk'))
+      break
+    default:
+      list.sort((a, b) => b.popularity - a.popularity)
+  }
+
+  return list
 })
+
+const { visible, hasMore, remaining, showMore } = useShowMore(() => results.value)
 </script>
 
 <template>
   <h1>Recepty</h1>
 
-  <div class="recipes-layout">
-    <aside class="filters-panel">
-      <SearchBar v-model="search" placeholder="Názov alebo surovina..." />
+  <div class="results-layout">
+    <FilterPanel
+      v-model:time="time"
+      v-model:categories="categories"
+      v-model:tastes="tastes"
+      v-model:allergens="allergens"
+      v-model:diets="diets"
+      v-model:nutrition="nutrition"
+    />
 
-      <label class="filter-item filter-time">
-        Max. čas: <strong>{{ maxTime }} min</strong>
-        <input v-model.number="maxTime" type="range" min="10" max="60" step="5" />
-      </label>
+    <section class="results-main">
+      <div class="results-bar">
+        <SearchBar v-model="search" placeholder="Názov alebo surovina..." />
+        <SortSelect v-model="sortBy" :options="SORT_OPTIONS" />
+      </div>
 
-      <CheckboxGroup title="Alergie a intolerancie" :options="ALLERGENS" v-model="allergens" />
-      <CheckboxGroup title="Diéta" :options="DIETS" v-model="diets" />
-
-      <!-- neskôr: v-if="auth.isLoggedIn && hasProfile" -->
-      <button v-if="hasProfile" class="btn btn-primary" @click="loadFromProfile">
-        Použiť moje preferencie z profilu
-      </button>
-
-      <button class="btn btn-secondary" @click="clearFilters">Zrušiť filtre</button>
-    </aside>
-
-    <section class="recipes-results">
-      <p class="muted">Nájdených receptov: {{ results.length }}</p>
+      <p class="muted results-count">Nájdených receptov: {{ results.length }}</p>
 
       <div v-if="results.length" class="grid">
-        <RecipeCard v-for="r in results" :key="r.id" :recipe="r" />
+        <RecipeCard v-for="r in visible" :key="r.id" :recipe="r" />
       </div>
       <p v-else class="empty">Nenašli sa žiadne recepty. Skús zmeniť filtre.</p>
+
+      <div v-if="hasMore" class="show-more">
+        <button class="btn btn-secondary btn-icon" @click="showMore()">
+          <AppIcon name="expand_more" />
+          Zobraziť ďalšie ({{ remaining }})
+        </button>
+      </div>
     </section>
   </div>
 </template>

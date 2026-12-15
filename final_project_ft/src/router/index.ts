@@ -1,13 +1,14 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 import HomeView from '@/views/HomeView.vue'
 import RecipesView from '@/views/RecipesView.vue'
 import RecipeDetailView from '@/views/RecipeDetailView.vue'
 import ArticlesView from '@/views/ArticlesView.vue'
 import ArticleDetailView from '@/views/ArticleDetailView.vue'
 import PantryView from '@/views/PantryView.vue'
+import ProfileView from '@/views/ProfileView.vue'
 import FavoritesView from '@/views/FavoritesView.vue'
 import HistoryView from '@/views/HistoryView.vue'
-import ProfileView from '@/views/ProfileView.vue'
 import LoginView from '@/views/LoginView.vue'
 
 const router = createRouter({
@@ -21,9 +22,18 @@ const router = createRouter({
     { path: '/pantry', name: 'pantry', component: PantryView },
     { path: '/favorites', name: 'favorites', component: FavoritesView },
     { path: '/history', name: 'history', component: HistoryView },
-    { path: '/profile', name: 'profile', component: ProfileView },
     { path: '/login', name: 'login', component: LoginView },
+    { path: '/profile', name: 'profile', component: ProfileView, meta: { requiresAuth: true } },
   ],
+})
+
+// ochrana stránok: neprihlásených presmeruje na prihlásenie
+router.beforeEach((to) => {
+  const auth = useAuthStore()
+
+  if (to.meta.requiresAuth && !auth.isLoggedIn) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
 })
 
 export default router

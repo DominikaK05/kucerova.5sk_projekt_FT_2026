@@ -57,6 +57,8 @@ function onBackspace() {
 
 <template>
   <div class="ingredient-input" :class="{ focused }">
+    <AppIcon name="search" class="ingredient-input-icon" />
+
     <IngredientChip
       v-for="s in selected"
       :key="s"

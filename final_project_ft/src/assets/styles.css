@@ -1548,3 +1548,715 @@ a {
 .facts-dot.active {
   background: var(--muted);
 }
+/* ========== CHECKBOXY: JEDNODUCHÝ VZHĽAD VŠADE ========== */
+.checkbox-group {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.checkbox-group legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.checkbox-item {
+  padding: 0.35rem 0.4rem;
+  border-radius: 10px;
+}
+
+.checkbox-item:hover {
+  background: #fdeee4;
+}
+
+/* ========== ROZLOŽENIE: FILTRE VĽAVO, VÝSLEDKY VPRAVO ========== */
+.results-layout {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.results-main {
+  min-width: 0;
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.results-bar .search-bar {
+  flex: 1 1 260px;
+  width: auto;
+}
+
+.results-count {
+  margin: 0 0 1rem;
+}
+
+.results-bar .results-count {
+  margin: 0;
+}
+
+/* ========== PANEL FILTROV (FilterPanel.vue) ========== */
+.filter-panel {
+  position: sticky;
+  top: 5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.filter-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: default;
+}
+
+.filter-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-panel-toggle {
+  display: none;
+}
+
+.filter-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1.2rem 1.2rem;
+}
+
+.filter-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-reset {
+  padding: 0.2rem;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filter-profile .btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.filter-profile-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+.filter-group {
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.filter-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.8rem 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.filter-group-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-group-head > span .app-icon {
+  color: var(--primary);
+}
+
+.filter-group-body {
+  padding-bottom: 0.8rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filter-pill:hover {
+  background: #fdeee4;
+}
+
+.filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.filter-note {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.chip-remove .app-icon {
+  font-size: 16px;
+}
+
+/* ========== ZORADENIE (SortSelect.vue) ========== */
+.sort-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+
+.sort-select .app-icon {
+  font-size: 20px;
+  color: var(--primary);
+}
+
+.sort-select select {
+  padding: 0.4rem 0.3rem;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+}
+
+.sort-select:focus-within {
+  outline: 2px solid var(--primary);
+}
+
+/* ========== MOBIL: FILTRE SA ZBALIA POD TLAČIDLO ========== */
+@media (max-width: 800px) {
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel {
+    position: static;
+  }
+
+  .filter-panel-head {
+    cursor: pointer;
+  }
+
+  .filter-panel-toggle {
+    display: inline-block;
+  }
+
+  .filter-panel-body {
+    display: none;
+  }
+
+  .filter-panel.is-open .filter-panel-body {
+    display: flex;
+  }
+}
+/* ========== PANEL FILTROV: VLASTNÉ POSÚVANIE ========== */
+.filter-panel {
+  max-height: calc(100vh - 6.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.filter-panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.filter-pill::first-letter {
+  text-transform: uppercase;
+}
+
+/* ========== TLAČIDLO "ZOBRAZIŤ ĎALŠIE" ========== */
+.show-more {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0 1rem;
+}
+
+/* na mobile sa panel neposúva samostatne, zbalí sa pod tlačidlo */
+@media (max-width: 800px) {
+  .filter-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .filter-panel-head {
+    position: static;
+  }
+}
+/* ========== PANEL FILTROV: REZERVA DOLE ========== */
+.filter-panel {
+  max-height: calc(100vh - 9rem);
+}
+
+.filter-panel-body {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 800px) {
+  .filter-panel {
+    max-height: none;
+  }
+}
+/* ========== OBRÁZOK SO ZDROJOM V ROHU (AppImage.vue) ========== */
+.app-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #f3e9df;
+  overflow: hidden;
+}
+
+.app-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.app-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #d9b89d;
+}
+
+.app-image-placeholder .app-icon {
+  font-size: 3.5rem;
+}
+
+.app-image-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.25rem 0.7rem;
+  border-top-left-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.card:hover .app-image img {
+  transform: scale(1.05);
+}
+
+/* na kartách receptov štítok "Ilustračné foto" neukazujeme, len v detaile */
+.card .app-image-credit {
+  display: none;
+}
+
+.app-image.recipe-image-wide {
+  aspect-ratio: 16 / 7;
+  border-radius: var(--radius);
+  margin: 1rem 0 1.5rem;
+}
+
+/* ========== KARTA ČLÁNKU S FOTKOU (ArticleCard.vue) ========== */
+.article-card {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.article-card-image {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.article-card-body {
+  align-self: center;
+  padding: 1.2rem 1.5rem;
+}
+
+.article-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.article-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+@media (max-width: 600px) {
+  .article-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .article-card-image {
+    width: 100%;
+  }
+}
+
+/* ========== DETAIL ČLÁNKU: ÚVODNÁ FOTKA, FOTKY V TEXTE ========== */
+.app-image.article-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  margin: 1rem 0 1.5rem;
+}
+
+.article-header {
+  margin: 0 0 2rem;
+}
+
+.article-header h1 {
+  margin-top: 0.6rem;
+  font-size: 2.2rem;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+.article-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.article-figure {
+  margin: 1.8rem 0;
+}
+
+.article-figure .app-image {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+.article-figure figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+/* ========== TLAČIDLO ZO ŠTÍTKA ODKAZU ========== */
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.link-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ========== SRDIEČKO: BUBLINA PRE NEPRIHLÁSENÝCH ========== */
+.fav-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.fav-wrap .fav-btn {
+  position: static;
+}
+
+.card-wrap .fav-wrap,
+.article-card-wrap .fav-wrap {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 3;
+}
+
+.fav-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 230px;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(120, 70, 30, 0.2);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.fav-popover a {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+/* ========== OBĽÚBENÉ: UPOZORNENIE PRE NEPRIHLÁSENÝCH ========== */
+.login-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 460px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.login-hint p {
+  margin: 0 0 0.6rem;
+}
+
+.login-hint-icon {
+  font-size: 2.6rem;
+  color: var(--primary);
+}
+
+/* ========== PRIHLÁSENIE A REGISTRÁCIA (LoginView.vue) ========== */
+.login-box .btn {
+  align-self: flex-start;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  background: #fdeee4;
+  border-radius: 999px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.auth-switch {
+  margin: 0;
+}
+
+/* ========== HISTÓRIA: DVE SEKCIE ========== */
+.history-section {
+  margin-top: 2rem;
+}
+
+/* ========== MOBILNÁ HLAVIČKA: LOGO V STREDE A BURGER MENU ========== */
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.burger:hover {
+  background: #fdeee4;
+}
+
+@media (max-width: 800px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .burger {
+    display: grid;
+    grid-column: 1;
+  }
+
+  .logo {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(120, 70, 30, 0.12);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a,
+  .nav-logout {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    text-align: left;
+  }
+}
+/* ========== VYHĽADÁVANIE S IKONOU (SearchBar.vue) ========== */
+.search-field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.search-field:focus-within {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+.search-field-icon {
+  margin-left: 1rem;
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.search-field-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+}
+
+/* skryje vstavaný krížik prehliadača, máme vlastný */
+.search-field-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.search-field-clear {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 0.5rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.search-field-clear:hover {
+  background: #fdeee4;
+  color: var(--primary);
+}
+
+.search-field-clear .app-icon {
+  font-size: 18px;
+}
+
+.results-bar .search-field {
+  width: auto;
+  flex: 1 1 260px;
+}
+
+/* ========== VYHĽADÁVANIE SURODÍN: IKONA (IngredientInput.vue) ========== */
+.ingredient-input-icon {
+  font-size: 22px;
+  color: var(--primary);
+}

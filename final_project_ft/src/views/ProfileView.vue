@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useProfileStore } from '@/stores/profile'
 import { useCommentsStore } from '@/stores/comments'
@@ -23,9 +22,9 @@ const nameInput = ref('')
 const emailInput = ref('')
 const profileMsg = ref<Message | null>(null)
 
-// naplní polia aktuálnymi údajmi (aj keď sa používateľ prihlási až na tejto stránke)
+// naplní polia údajmi prihláseného účtu
 watch(
-  () => auth.username,
+  () => auth.userId,
   () => {
     nameInput.value = auth.username ?? ''
     emailInput.value = auth.email
@@ -34,28 +33,20 @@ watch(
 )
 
 function saveProfile() {
-  const newName = nameInput.value.trim()
-  const email = emailInput.value.trim()
-
-  if (newName === '') {
-    profileMsg.value = { text: 'Meno nemôže byť prázdne.', ok: false }
-    return
-  }
-  if (email !== '' && !/^\S+@\S+\.\S+$/.test(email)) {
-    profileMsg.value = { text: 'Zadaj platný e-mail.', ok: false }
-    return
-  }
-
   const oldName = auth.username
-  if (oldName && newName !== oldName) {
-    if (!auth.rename(newName)) {
-      profileMsg.value = { text: 'Toto meno už používa iný používateľ.', ok: false }
-      return
-    }
-    comments.renameAuthor(oldName, newName)
+  const result = auth.updateAccount(nameInput.value, emailInput.value)
+
+  if (!result.ok) {
+    profileMsg.value = { text: result.error ?? 'Zmeny sa nepodarilo uložiť.', ok: false }
+    return
   }
 
-  auth.setEmail(email)
+  // po zmene mena prepíše autora aj pri starých komentároch
+  if (oldName && auth.username && oldName !== auth.username) {
+    comments.renameAuthor(oldName, auth.username)
+  }
+
+  emailInput.value = auth.email
   profileMsg.value = { text: 'Zmeny boli uložené.', ok: true }
 }
 
@@ -69,7 +60,7 @@ function onFile(event: Event) {
   reader.onload = () => {
     const img = new Image()
     img.onload = () => {
-      // orezanie na štvorec a zmenšenie na 128 x 128, aby sa zmestilo do localStorage
+      // orezanie na štvorec a zmenšenie, aby sa zmestilo do localStorage
       const size = 128
       const canvas = document.createElement('canvas')
       canvas.width = size
@@ -90,109 +81,104 @@ function onFile(event: Event) {
   input.value = ''
 }
 
-// ---------- heslo (ukážka, nikam sa neukladá) ----------
+// ---------- heslo ----------
+const currentPassword = ref('')
 const newPassword = ref('')
 const repeatPassword = ref('')
 const passwordMsg = ref<Message | null>(null)
 
-function changePassword() {
-  if (newPassword.value.length < 6) {
-    passwordMsg.value = { text: 'Heslo musí mať aspoň 6 znakov.', ok: false }
-    return
-  }
+async function changePassword() {
   if (newPassword.value !== repeatPassword.value) {
-    passwordMsg.value = { text: 'Heslá sa nezhodujú.', ok: false }
+    passwordMsg.value = { text: 'Nové heslá sa nezhodujú.', ok: false }
     return
   }
 
-  newPassword.value = ''
-  repeatPassword.value = ''
-  passwordMsg.value = { text: 'Heslo bolo zmenené.', ok: true }
+  const result = await auth.changePassword(currentPassword.value, newPassword.value)
+
+  if (result.ok) {
+    currentPassword.value = ''
+    newPassword.value = ''
+    repeatPassword.value = ''
+    passwordMsg.value = { text: 'Heslo bolo zmenené.', ok: true }
+  } else {
+    passwordMsg.value = { text: result.error ?? 'Heslo sa nepodarilo zmeniť.', ok: false }
+  }
 }
 </script>
 
 <template>
-  <template v-if="auth.isLoggedIn">
-    <section class="profile-hero">
-      <div>
-        <h1>Ahoj, {{ auth.username }}!</h1>
-        <p class="muted">Tu si môžeš upraviť svoj účet a preferencie.</p>
-      </div>
-    </section>
+  <section class="profile-hero">
+    <div>
+      <h1>Ahoj, {{ auth.username }}!</h1>
+      <p class="muted">Tu si môžeš upraviť svoj účet a preferencie.</p>
+    </div>
+  </section>
 
-    <section class="profile-card">
-      <h2>Môj účet</h2>
+  <section class="profile-card">
+    <h2>Môj účet</h2>
 
-      <div class="profile-account">
-        <div class="profile-form">
-          <label class="form-label">
-            Meno
-            <input v-model="nameInput" type="text" class="form-input" />
-          </label>
-
-          <label class="form-label">
-            E-mail
-            <input v-model="emailInput" type="email" class="form-input" placeholder="meno@example.com" />
-          </label>
-
-          <button class="btn btn-primary" @click="saveProfile">Uložiť zmeny</button>
-          <p v-if="profileMsg" class="form-msg" :class="profileMsg.ok ? 'ok' : 'err'">
-            {{ profileMsg.text }}
-          </p>
-        </div>
-
-        <div class="profile-avatar-col">
-          <UserAvatar :src="auth.avatar" size="xl" />
-
-          <div class="profile-avatar-actions">
-            <label class="btn btn-secondary btn-icon">
-              <AppIcon name="photo_camera" />
-              {{ auth.avatar ? 'Zmeniť fotku' : 'Nahrať fotku' }}
-              <input type="file" accept="image/*" hidden @change="onFile" />
-            </label>
-
-            <button v-if="auth.avatar" class="btn btn-secondary btn-icon" @click="auth.setAvatar(null)">
-              <AppIcon name="delete" />
-              Odstrániť fotku
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="profile-card">
-      <h2>Zmena hesla</h2>
-
+    <div class="profile-account">
       <div class="profile-form">
         <label class="form-label">
-          Nové heslo
-          <input v-model="newPassword" type="password" class="form-input" autocomplete="new-password" />
+          Meno
+          <input v-model="nameInput" type="text" class="form-input" />
         </label>
 
         <label class="form-label">
-          Zopakuj nové heslo
-          <input v-model="repeatPassword" type="password" class="form-input" autocomplete="new-password" />
+          E-mail
+          <input v-model="emailInput" type="email" class="form-input" placeholder="meno@example.com" />
         </label>
 
-        <button class="btn btn-primary" @click="changePassword">Zmeniť heslo</button>
-        <p v-if="passwordMsg" class="form-msg" :class="passwordMsg.ok ? 'ok' : 'err'">
-          {{ passwordMsg.text }}
-        </p>
-        <p class="muted pantry-note">
-          Ukážková funkcia: aplikácia nemá server, preto sa heslo nikam neukladá.
+        <button class="btn btn-primary" @click="saveProfile">Uložiť zmeny</button>
+        <p v-if="profileMsg" class="form-msg" :class="profileMsg.ok ? 'ok' : 'err'">
+          {{ profileMsg.text }}
         </p>
       </div>
-    </section>
-  </template>
 
-  <template v-else>
-    <h1>Môj profil</h1>
-    <p class="comments-login">
-      Na úpravu účtu sa musíš
-      <RouterLink :to="{ name: 'login', query: { redirect: '/profile' } }">prihlásiť</RouterLink>.
-      Preferencie si môžeš nastaviť aj bez prihlásenia.
-    </p>
-  </template>
+      <div class="profile-avatar-col">
+        <UserAvatar :src="auth.avatar" size="xl" />
+
+        <div class="profile-avatar-actions">
+          <label class="btn btn-secondary btn-icon">
+            <AppIcon name="photo_camera" />
+            {{ auth.avatar ? 'Zmeniť fotku' : 'Nahrať fotku' }}
+            <input type="file" accept="image/*" hidden @change="onFile" />
+          </label>
+
+          <button v-if="auth.avatar" class="btn btn-secondary btn-icon" @click="auth.setAvatar(null)">
+            <AppIcon name="delete" />
+            Odstrániť fotku
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-card">
+    <h2>Zmena hesla</h2>
+
+    <div class="profile-form">
+      <label class="form-label">
+        Súčasné heslo
+        <input v-model="currentPassword" type="password" class="form-input" autocomplete="current-password" />
+      </label>
+
+      <label class="form-label">
+        Nové heslo
+        <input v-model="newPassword" type="password" class="form-input" autocomplete="new-password" />
+      </label>
+
+      <label class="form-label">
+        Zopakuj nové heslo
+        <input v-model="repeatPassword" type="password" class="form-input" autocomplete="new-password" />
+      </label>
+
+      <button class="btn btn-primary" @click="changePassword">Zmeniť heslo</button>
+      <p v-if="passwordMsg" class="form-msg" :class="passwordMsg.ok ? 'ok' : 'err'">
+        {{ passwordMsg.text }}
+      </p>
+    </div>
+  </section>
 
   <section class="profile-card preferences">
     <h2>Moje preferencie</h2>

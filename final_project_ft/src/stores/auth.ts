@@ -1,67 +1,147 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 
-interface UserProfile {
+interface Account {
+  id: string
+  name: string
   email: string
   avatar: string | null
+  salt: string
+  passwordHash: string
+}
+
+export interface AuthResult {
+  ok: boolean
+  error?: string
+}
+
+const EMAIL_RE = /^\S+@\S+\.\S+$/
+
+// heslo sa neukladá ako text, ale ako hash so soľou
+async function hashPassword(password: string, salt: string) {
+  const data = new TextEncoder().encode(`${salt}:${password}`)
+  const buffer = await crypto.subtle.digest('SHA-256', data)
+  return Array.from(new Uint8Array(buffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
 }
 
 export const useAuthStore = defineStore(
   'auth',
   () => {
-    const username = ref<string | null>(null)
-    const profiles = ref<Record<string, UserProfile>>({})
+    const accounts = ref<Account[]>([])
+    const currentId = ref<string | null>(null)
 
-    const isLoggedIn = computed(() => username.value !== null)
-    const current = computed(() => (username.value ? profiles.value[username.value] : undefined))
-    const email = computed(() => current.value?.email ?? '')
-    const avatar = computed(() => current.value?.avatar ?? null)
+    const user = computed(() => accounts.value.find((a) => a.id === currentId.value))
+    const isLoggedIn = computed(() => user.value !== undefined)
+    const userId = computed(() => user.value?.id ?? null)
+    const username = computed(() => user.value?.name ?? null)
+    const email = computed(() => user.value?.email ?? '')
+    const avatar = computed(() => user.value?.avatar ?? null)
 
-    function ensureProfile(name: string) {
-      if (!profiles.value[name]) {
-        profiles.value[name] = { email: '', avatar: null }
+    async function register(name: string, mail: string, password: string): Promise<AuthResult> {
+      const n = name.trim()
+      const m = mail.trim().toLowerCase()
+
+      if (n === '') return { ok: false, error: 'Zadaj meno.' }
+      if (!EMAIL_RE.test(m)) return { ok: false, error: 'Zadaj platný e-mail.' }
+      if (password.length < 6) return { ok: false, error: 'Heslo musí mať aspoň 6 znakov.' }
+      if (accounts.value.some((a) => a.name.toLowerCase() === n.toLowerCase())) {
+        return { ok: false, error: 'Toto meno už niekto používa.' }
       }
+      if (accounts.value.some((a) => a.email === m)) {
+        return { ok: false, error: 'Tento e-mail je už zaregistrovaný.' }
+      }
+
+      const salt = crypto.randomUUID()
+      const account: Account = {
+        id: crypto.randomUUID(),
+        name: n,
+        email: m,
+        avatar: null,
+        salt,
+        passwordHash: await hashPassword(password, salt),
+      }
+
+      accounts.value.push(account)
+      currentId.value = account.id
+      return { ok: true }
     }
 
-    function login(name: string) {
-      const trimmed = name.trim()
-      if (trimmed === '') return
-      ensureProfile(trimmed)
-      username.value = trimmed
+    // prihlásiť sa dá menom alebo e-mailom
+    async function login(identifier: string, password: string): Promise<AuthResult> {
+      const id = identifier.trim().toLowerCase()
+      const failed: AuthResult = { ok: false, error: 'Nesprávne meno alebo heslo.' }
+
+      const account = accounts.value.find((a) => a.name.toLowerCase() === id || a.email === id)
+      if (!account) return failed
+
+      const hash = await hashPassword(password, account.salt)
+      if (hash !== account.passwordHash) return failed
+
+      currentId.value = account.id
+      return { ok: true }
     }
 
     function logout() {
-      username.value = null
+      currentId.value = null
     }
 
-    // vráti false, ak je meno prázdne alebo ho už používa niekto iný
-    function rename(newName: string): boolean {
-      const trimmed = newName.trim()
-      const old = username.value
-      if (!old || trimmed === '') return false
-      if (trimmed === old) return true
-      if (profiles.value[trimmed]) return false
+    function updateAccount(newName: string, newEmail: string): AuthResult {
+      const acc = user.value
+      if (!acc) return { ok: false, error: 'Nie si prihlásená.' }
 
-      ensureProfile(old)
-      profiles.value[trimmed] = profiles.value[old] as UserProfile
-      delete profiles.value[old]
-      username.value = trimmed
-      return true
+      const n = newName.trim()
+      const m = newEmail.trim().toLowerCase()
+
+      if (n === '') return { ok: false, error: 'Meno nemôže byť prázdne.' }
+      if (!EMAIL_RE.test(m)) return { ok: false, error: 'Zadaj platný e-mail.' }
+      if (accounts.value.some((a) => a.id !== acc.id && a.name.toLowerCase() === n.toLowerCase())) {
+        return { ok: false, error: 'Toto meno už používa iný používateľ.' }
+      }
+      if (accounts.value.some((a) => a.id !== acc.id && a.email === m)) {
+        return { ok: false, error: 'Tento e-mail už používa iný používateľ.' }
+      }
+
+      acc.name = n
+      acc.email = m
+      return { ok: true }
     }
 
-    function setEmail(value: string) {
-      if (!username.value) return
-      ensureProfile(username.value)
-      ;(profiles.value[username.value] as UserProfile).email = value.trim()
+    async function changePassword(current: string, next: string): Promise<AuthResult> {
+      const acc = user.value
+      if (!acc) return { ok: false, error: 'Nie si prihlásená.' }
+
+      if ((await hashPassword(current, acc.salt)) !== acc.passwordHash) {
+        return { ok: false, error: 'Súčasné heslo nie je správne.' }
+      }
+      if (next.length < 6) return { ok: false, error: 'Nové heslo musí mať aspoň 6 znakov.' }
+
+      acc.salt = crypto.randomUUID()
+      acc.passwordHash = await hashPassword(next, acc.salt)
+      return { ok: true }
     }
 
     function setAvatar(dataUrl: string | null) {
-      if (!username.value) return
-      ensureProfile(username.value)
-      ;(profiles.value[username.value] as UserProfile).avatar = dataUrl
+      const acc = user.value
+      if (acc) acc.avatar = dataUrl
     }
 
-    return { username, profiles, isLoggedIn, email, avatar, login, logout, rename, setEmail, setAvatar }
+    return {
+      accounts,
+      currentId,
+      isLoggedIn,
+      userId,
+      username,
+      email,
+      avatar,
+      register,
+      login,
+      logout,
+      updateAccount,
+      changePassword,
+      setAvatar,
+    }
   },
-  { persist: true },
+  { persist: { key: 'auth-v2' } },
 )
