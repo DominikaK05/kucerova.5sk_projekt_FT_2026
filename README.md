@@ -1,0 +1,15 @@
+This file is purely a university project for a subject named "Frontendové technológie" in the winter semester of the academic year 2026/2027.
+The project is mainly focused on Vue 3, Pinia, Vue Router but contains also other parts such as HTML, CSS, JSON, JavaScript, TypeScript and images.
+
+Information used in this project, such as recipes, articles and possible names are properly credited to its original source; I do not claim them as my own.
+
+---- 
+
+Included copyright sources go to: 
+RECIPES:
+
+https://predajne.kaufland.sk/recepty
+
+ARTICLES:
+
+https://moje-jedlo.sk/cukor-ktory-je-ten-naj/
