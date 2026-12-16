@@ -4,6 +4,7 @@ import { usePantryStore } from '@/stores/pantry'
 import { useRecipesStore } from '@/stores/recipes'
 import { useRecipeFilters } from '@/composables/useRecipeFilters'
 import { useShowMore } from '@/composables/useShowMore'
+import { sameIngredient } from '@/utils/ingredients'
 import IngredientInput from '@/components/IngredientInput.vue'
 import RecipeCard from '@/components/RecipeCard.vue'
 import MatchIndicator from '@/components/MatchIndicator.vue'
@@ -24,13 +25,17 @@ const SORT_OPTIONS = [
 const { time, categories, tastes, allergens, diets, nutrition, matches } = useRecipeFilters()
 const sortBy = ref('match')
 
+function inPantry(name: string) {
+  return pantry.items.some((p) => sameIngredient(p, name))
+}
+
 // recepty po filtrovaní, s vypočítanou zhodou so špajzou
 const matched = computed(() =>
   recipesStore.recipes
     .filter((r) => matches(r))
     .map((r) => {
-      const have = r.ingredients.filter((i) => pantry.items.includes(i))
-      const missing = r.ingredients.filter((i) => !pantry.items.includes(i))
+      const have = r.ingredients.filter((i) => inPantry(i.name))
+      const missing = r.ingredients.filter((i) => !inPantry(i.name)).map((i) => i.name)
       return {
         recipe: r,
         have: have.length,

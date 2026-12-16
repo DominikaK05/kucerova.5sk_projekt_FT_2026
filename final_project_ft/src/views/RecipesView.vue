@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useRecipesStore } from '@/stores/recipes'
 import { useRecipeFilters } from '@/composables/useRecipeFilters'
 import { useShowMore } from '@/composables/useShowMore'
+import { normalize, sameIngredient } from '@/utils/ingredients'
 import RecipeCard from '@/components/RecipeCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import FilterPanel from '@/components/FilterPanel.vue'
@@ -33,14 +34,16 @@ watch(
 )
 
 const results = computed(() => {
-  const q = search.value.trim().toLowerCase()
+  const q = normalize(search.value)
 
   const list = store.recipes.filter(
     (r) =>
       matches(r) &&
       (q === '' ||
-        r.name.toLowerCase().includes(q) ||
-        r.ingredients.some((i) => i.toLowerCase().includes(q))),
+        normalize(r.name).includes(q) ||
+        r.ingredients.some(
+          (i) => normalize(i.name).includes(q) || sameIngredient(i.name, search.value),
+        )),
   )
 
   switch (sortBy.value) {

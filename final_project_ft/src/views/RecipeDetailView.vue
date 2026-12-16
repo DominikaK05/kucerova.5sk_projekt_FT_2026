@@ -50,8 +50,11 @@ watch(
     <div class="columns">
       <section class="box">
         <h2>Suroviny</h2>
-        <ul>
-          <li v-for="i in recipe.ingredients" :key="i">{{ i }}</li>
+        <ul class="ingredient-list">
+          <li v-for="(i, index) in recipe.ingredients" :key="`${i.name}-${index}`">
+            <span v-if="i.amount" class="ingredient-amount">{{ i.amount }}</span>
+            <span class="ingredient-name">{{ i.text ?? i.name }}</span>
+          </li>
         </ul>
       </section>
 

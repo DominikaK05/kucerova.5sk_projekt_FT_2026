@@ -1,20 +1,26 @@
 [
   {
     "id": 1,
-    "name": "Cestoviny s paradajkovou omáčkou",
+    "name": "Bezlepkový makový koláč s višňami",
     "emoji": "🍝",
     "description": "Rýchla klasika na každý deň.",
-    "time": 25,
+    "time": 60,
     "popularity": 90,
-    "category": "hlavné jedlá",
-    "tastes": ["slané", "umami"],
-    "ingredients": ["cestoviny", "paradajky", "cesnak", "olivový olej", "bazalka"],
-    "allergens": ["lepok"],
+    "category": "dezerty",
+    "tastes": ["sladké"],
+    "ingredients": [
+      { "name": "cestoviny", "amount": "250 g" },
+      { "name": "paradajky", "amount": "400 g", "text": "paradajky v konzerve" },
+      { "name": "cesnak", "amount": "2 strúčiky" },
+      { "name": "olivový olej", "amount": "2 PL", "text": "olivového oleja" },
+      "bazalka"
+    ],
+    "allergens": ["vajcia"],
     "tags": ["vegetariánske", "vegánske"],
     "steps": [
-      "Uvar cestoviny podľa návodu.",
-      "Na oleji opeč cesnak a pridaj paradajky.",
-      "Varte omáčku 15 minút a zmiešaj s cestovinami."
+      "Bielky a žĺtky oddelíme. Z bielkov a štipky soli vyšľaháme sneh a žĺtky vyšľaháme s cukrom do bledej peny. Pridáme smotanu, mak, prášok do pečiva a vanilkový cukor. Nastrúhame citrónovú kôru. Premiešame. Do cesta zapracujeme sneh a vylejeme ho do papierom na pečenie vystlaného plechu.",
+      "1/3 višní z kompótu rovnomerne rozložíme na cesto a koláč dáme piecť do rúry pri 180 °C. Pečieme ho približne 30 minút, kým nie je špáradlo po pichnutí do stredu suché.",
+      "Zvyšný kompót aj so šťavou dáme do hrnca s lyžičkou škrobu. Povaríme, kým nám nevznikne hustá poleva. Hotový koláč polejeme polevou a podávame."
     ]
   },
   {

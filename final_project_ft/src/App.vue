@@ -3,6 +3,10 @@ import { ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import SideBar from '@/components/SideBar.vue'
+import AppFooter from '@/components/AppFooter.vue'
+import AppLogo from '@/components/AppLogo.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
+import ScrollToTop from '@/components/ScrollToTop.vue'
 import AppIcon from '@/components/AppIcon.vue'
 
 const auth = useAuthStore()
@@ -40,7 +44,9 @@ function logout() {
         <AppIcon :name="menuOpen ? 'close' : 'menu'" />
       </button>
 
-      <RouterLink to="/" class="logo">LOGO</RouterLink>
+      <RouterLink to="/" class="logo" aria-label="Dietoru, domov">
+        <AppLogo />
+      </RouterLink>
 
       <nav class="nav" :class="{ open: menuOpen }">
         <RouterLink to="/">Domov</RouterLink>
@@ -50,6 +56,8 @@ function logout() {
 
         <RouterLink v-if="!auth.isLoggedIn" to="/login">Prihlásiť sa</RouterLink>
         <button v-else class="nav-logout" @click="logout">Odhlásiť ({{ auth.username }})</button>
+
+        <ThemeToggle />
       </nav>
     </div>
   </header>
@@ -61,4 +69,7 @@ function logout() {
       <RouterView />
     </main>
   </div>
+
+  <AppFooter />
+  <ScrollToTop />
 </template>

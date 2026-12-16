@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { normalize, sameIngredient } from '@/utils/ingredients'
 import IngredientChip from '@/components/IngredientChip.vue'
 import AppIcon from '@/components/AppIcon.vue'
 
@@ -18,11 +19,17 @@ const focused = ref(false)
 
 const normalized = computed(() => query.value.trim().toLowerCase())
 
-// návrhy z receptov, ktoré ešte nie sú vybrané
+function isSelected(name: string) {
+  return props.selected.some((s) => sameIngredient(s, name))
+}
+
+// návrhy z receptov: hľadá bez diakritiky aj v iných tvaroch (olivového oleja -> olivový olej)
 const matches = computed(() => {
-  if (normalized.value === '') return []
+  const q = normalize(query.value)
+  if (q === '') return []
+
   return props.suggestions
-    .filter((s) => !props.selected.includes(s) && s.includes(normalized.value))
+    .filter((s) => !isSelected(s) && (normalize(s).includes(q) || sameIngredient(s, query.value)))
     .slice(0, 6)
 })
 
@@ -30,8 +37,8 @@ const matches = computed(() => {
 const canAddCustom = computed(
   () =>
     normalized.value !== '' &&
-    !props.selected.includes(normalized.value) &&
-    !props.suggestions.includes(normalized.value),
+    !isSelected(normalized.value) &&
+    !props.suggestions.some((s) => sameIngredient(s, normalized.value)),
 )
 
 function choose(name: string) {

@@ -1,11 +1,18 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import recipesData from '@/data/recipes.json'
-import type { Recipe } from '@/types/recipe'
+import type { Recipe, RawRecipe } from '@/types/recipe'
 import { useProfileStore } from '@/stores/profile'
+import { sameIngredient, toIngredient } from '@/utils/ingredients'
 
 export const useRecipesStore = defineStore('recipes', () => {
-  const recipes = ref<Recipe[]>(recipesData as Recipe[])
+  // suroviny z JSON premení na jednotný tvar (názov, množstvo, text)
+  const recipes = ref<Recipe[]>(
+    (recipesData as unknown as RawRecipe[]).map((r) => ({
+      ...r,
+      ingredients: r.ingredients.map(toIngredient),
+    })),
+  )
   const profile = useProfileStore()
 
   const topRecipes = computed(() =>
@@ -21,12 +28,20 @@ export const useRecipesStore = defineStore('recipes', () => {
     ),
   )
 
-  // všetky suroviny zo všetkých receptov, bez duplicít (návrhy v špajzi)
-  const allIngredients = computed(() =>
-    [...new Set(recipes.value.flatMap((r) => r.ingredients))].sort((a, b) =>
-      a.localeCompare(b, 'sk'),
-    ),
-  )
+  // všetky suroviny zo všetkých receptov, rôzne tvary jednej suroviny sa počítajú raz
+  const allIngredients = computed(() => {
+    const unique: string[] = []
+
+    for (const recipe of recipes.value) {
+      for (const ingredient of recipe.ingredients) {
+        if (!unique.some((u) => sameIngredient(u, ingredient.name))) {
+          unique.push(ingredient.name)
+        }
+      }
+    }
+
+    return unique.sort((a, b) => a.localeCompare(b, 'sk'))
+  })
 
   function getById(id: number) {
     return recipes.value.find((r) => r.id === id)

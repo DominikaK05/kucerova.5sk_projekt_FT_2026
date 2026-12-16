@@ -12,6 +12,7 @@ import HistoryView from '@/views/HistoryView.vue'
 import LoginView from '@/views/LoginView.vue'
 
 const router = createRouter({
+  scrollBehavior: () => ({ top: 0 }),
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: HomeView },

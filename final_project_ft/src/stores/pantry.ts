@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { sameIngredient } from '@/utils/ingredients'
 
 export const usePantryStore = defineStore(
   'pantry',
@@ -8,7 +9,9 @@ export const usePantryStore = defineStore(
 
     function add(name: string) {
       const n = name.trim().toLowerCase()
-      if (n !== '' && !items.value.includes(n)) {
+
+      // rôzne tvary tej istej suroviny sa nepridajú dvakrát
+      if (n !== '' && !items.value.some((i) => sameIngredient(i, n))) {
         items.value = [...items.value, n]
       }
     }

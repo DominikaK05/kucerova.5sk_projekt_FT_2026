@@ -7,6 +7,8 @@ export interface ArticlePhoto {
 // odsek textu alebo fotka s popisom
 export type ArticleBlock =
   | { type: 'text'; text: string }
+  | { type: 'heading'; text: string }
+  | { type: 'list'; ordered?: boolean; items: string[] }
   | ({ type: 'image'; caption?: string } & ArticlePhoto)
 
 export interface Article {

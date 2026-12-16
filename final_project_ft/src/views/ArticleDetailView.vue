@@ -47,9 +47,23 @@ watch(
     </div>
 
     <template v-for="(block, index) in article.content" :key="index">
-      <p v-if="block.type === 'text'" class="article-paragraph">{{ block.text }}</p>
-
-      <figure v-else class="article-figure">
+      <h3 v-if="block.type === 'heading'" class="article-heading">
+        {{ block.text }}
+      </h3>
+      <p v-else-if="block.type === 'text'" class="article-paragraph">
+        {{ block.text }}
+      </p>
+      <ul v-else-if="block.type === 'list' && !block.ordered" class="article-list">
+        <li v-for="(item, itemIndex) in block.items" :key="itemIndex">
+          {{ item }}
+        </li>
+      </ul>
+      <ol v-else-if="block.type === 'list' && block.ordered" class="article-list">
+        <li v-for="(item, itemIndex) in block.items" :key="itemIndex">
+          {{ item }}
+        </li>
+      </ol>
+      <figure v-else-if="block.type === 'image'" class="article-figure">
         <AppImage
           :src="block.src"
           :alt="block.alt"
