@@ -9,6 +9,9 @@ Included copyright sources go to:
 RECIPES:
 
 https://predajne.kaufland.sk/recepty
+https://recepty.aktuality.sk/
+https://kuchynalidla.sk/recepty
+https://www.pinkonion.sk/nizkohistaminove/chutna-karfiolova-polievka/
 
 ARTICLES:
 
