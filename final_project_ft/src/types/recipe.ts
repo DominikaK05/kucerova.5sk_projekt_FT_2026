@@ -17,9 +17,10 @@ export type RawIngredient = string | Ingredient
 export interface Recipe {
   id: number
   name: string
-  emoji?: string
   description: string
   time: number
+  servings?: number
+  difficulty?: 1 | 2 | 3
   popularity: number
   category: string
   tastes: string[]

@@ -1,7 +1,6 @@
 import type { Ingredient, RawIngredient } from '@/types/recipe'
 
 // nepravidelné tvary, ktoré sa nedajú zachytiť automaticky: tvar (bez diakritiky) -> základný tvar
-// sem môžeš dopĺňať ďalšie
 const SYNONYMS: Record<string, string> = {
   vajce: 'vajcia',
   vajec: 'vajcia',
@@ -12,6 +11,11 @@ const SYNONYMS: Record<string, string> = {
   octu: 'ocot',
   chleba: 'chlieb',
   vlociek: 'vlocky',
+  soli: 'soľ',
+  citróna: 'citrón',
+  banány: 'banán',
+  pliecko: 'plece',
+  zemiak: 'zemiaky'
 }
 
 // malé písmená, bez diakritiky, jedna medzera

@@ -15,11 +15,11 @@ export function useRecipeFilters() {
       r.time <= time.value &&
       // kategória a chuť: stačí jedna zo zvolených
       (categories.value.length === 0 || categories.value.includes(r.category)) &&
-      (tastes.value.length === 0 || r.tastes.some((t) => tastes.value.includes(t))) &&
-      // alergény sa nesmú nachádzať v recepte
-      !r.allergens.some((a) => allergens.value.includes(a)) &&
-      // diéta a výživa: musia platiť všetky zvolené
-      [...diets.value, ...nutrition.value].every((t) => r.tags.includes(t))
+      (tastes.value.length === 0 || (r.tastes ?? []).some((t) => tastes.value.includes(t))) &&
+        // alergény sa nesmú nachádzať v recepte
+        !(r.allergens ?? []).some((a) => allergens.value.includes(a)) &&
+        // diéta a výživa: musia platiť všetky zvolené
+        [...diets.value, ...nutrition.value].every((t) => (r.tags ?? []).includes(t))
     )
   }
 

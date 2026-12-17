@@ -11,7 +11,7 @@ const props = defineProps<{ recipe: Recipe }>()
 const CARD_ALLERGENS = ['lepok', 'laktóza']
 
 const cardAllergens = computed(() =>
-  props.recipe.allergens.filter((a) => CARD_ALLERGENS.includes(a)),
+  (props.recipe.allergens ?? []).filter((a) => CARD_ALLERGENS.includes(a)),
 )
 </script>
 

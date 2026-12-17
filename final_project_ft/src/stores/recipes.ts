@@ -10,7 +10,7 @@ export const useRecipesStore = defineStore('recipes', () => {
   const recipes = ref<Recipe[]>(
     (recipesData as unknown as RawRecipe[]).map((r) => ({
       ...r,
-      ingredients: r.ingredients.map(toIngredient),
+      ingredients: (r.ingredients ?? []).map(toIngredient),
     })),
   )
   const profile = useProfileStore()
@@ -21,10 +21,10 @@ export const useRecipesStore = defineStore('recipes', () => {
 
   // recepty, ktoré vyhovujú obmedzeniam z profilu
   const safeRecipes = computed(() =>
-    recipes.value.filter(
-      (r) =>
-        !r.allergens.some((a) => profile.allergens.includes(a)) &&
-        profile.diets.every((d) => r.tags.includes(d)),
+  recipes.value.filter(
+    (r) =>
+      !(r.allergens ?? []).some((a) => profile.allergens.includes(a)) &&
+      profile.diets.every((d) => (r.tags ?? []).includes(d)),
     ),
   )
 

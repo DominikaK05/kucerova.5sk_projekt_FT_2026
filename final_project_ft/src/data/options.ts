@@ -1,4 +1,4 @@
-export const ALLERGENS = ['lepok', 'laktóza', 'orechy', 'vajcia', 'sója', 'ryby', 'sezam', 'zeler', 'horčica', 'mlieko', 'mäkkýše', 'trehalóza', 'sacharóza']
+export const ALLERGENS = ['lepok', 'laktóza', 'orechy', 'kokos', 'alkohol', 'vajcia', 'sója', 'ryby', 'sezam', 'zeler', 'horčica', 'mlieko', 'mäkkýše', 'trehaláza', 'sacharóza']
 export const DIETS = ['vegetariánske', 'vegánske', 'bezlepkové', 'bezlaktózové', 'nízkohistamínové', 'FODMAP']
 export const NUTRITION = ['nízky obsah vlákniny', 'vysokobielkovinové', 'nízkosacharidové', 'nízkocholesterová']
 export const CATEGORIES = ['raňajky', 'polievky', 'hlavné jedlá', 'prílohy', 'dezerty', 'občerstvenie']

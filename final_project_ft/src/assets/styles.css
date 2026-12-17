@@ -2794,3 +2794,29 @@ ol.article-list {
   font-size: 1.1rem;
   line-height: 1.2;    
 }
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+.difficulty-rating {
+  gap: 0.15rem;
+}
+
+.difficulty-icon {
+  color: var(--star-off);
+}
+
+.difficulty-icon.is-active {
+  color: var(--primary);
+}

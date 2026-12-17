@@ -33,10 +33,26 @@ watch(
     <div class="detail-heading">
       <h1>{{ recipe.name }}</h1>
       <p class="muted">{{ recipe.description }}</p>
-      <p class="detail-time">
-        <AppIcon name="schedule" class="inline-icon" />
-        {{ recipe.time }} min
-      </p>
+      <div class="detail-meta">
+        <span class="detail-time">
+          <AppIcon name="schedule" class="inline-icon" />
+            {{ recipe.time }} min
+        </span>
+        <span v-if="recipe.servings" class="detail-time">
+          <AppIcon name="restaurant" class="inline-icon" />
+            {{ recipe.servings }} porcií
+        </span>
+        <span v-if="recipe.difficulty" class="detail-time difficulty-rating">
+          <AppIcon
+            v-for="level in 3"
+            :key="level"
+            name="chef_hat"
+            class="inline-icon difficulty-icon"
+            :class="{ 'is-active': level <= recipe.difficulty }"
+            :filled="level <= recipe.difficulty"
+          />
+        </span>
+      </div>
     </div>
 
     <div class="badges detail-badges">
