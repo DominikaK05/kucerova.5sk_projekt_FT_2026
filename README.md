@@ -17,3 +17,4 @@ ARTICLES:
 
 https://moje-jedlo.sk/cukor-ktory-je-ten-naj/
 https://www.vitacelia.sk/n/8-najcastejsich-mytov-o-celiakii#
+https://www.pravda.sk/zdravie/prevencia/clanok/809485-nie-je-dolezite-iba-to-co-si-date-na-tanier-rozhodovat-moze-aj-nieco-co-vacsina-ludi-robi-uplne-automaticky
