@@ -13,7 +13,7 @@
       try {
         var t = JSON.parse(localStorage.getItem('theme') || '{}').mode
         if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'
-        if (t) document.documentElement.dataset.theme = t
+        if (t) document.documentElement.dataset.theme = t 
       } catch (e) {}
     </script>
   </head>

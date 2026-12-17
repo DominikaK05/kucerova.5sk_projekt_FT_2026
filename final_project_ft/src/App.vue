@@ -17,7 +17,7 @@ const menuOpen = ref(false)
 
 // menu sa zatvorí po prechode na inú stránku
 watch(
-  () => route.fullPath,
+  () => route.fullPath, 
   () => {
     menuOpen.value = false
   },

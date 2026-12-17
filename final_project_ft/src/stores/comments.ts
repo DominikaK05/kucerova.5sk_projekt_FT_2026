@@ -24,7 +24,7 @@ export const useCommentsStore = defineStore(
         type: 'recipe',
         targetId: 1,
         author: 'Katka',
-        text: 'Robila som s bezlepkovými cestovinami a bolo to výborné.',
+        text: 'Robila som a bolo to výborné.',
         rating: 5,
         date: '2026-12-01',
       },

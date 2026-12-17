@@ -5,7 +5,6 @@ import AppIcon from '@/components/AppIcon.vue'
 
 const year = new Date().getFullYear()
 
-// sem daj odkaz na svoj repozitár na GitHube
 const REPO_URL = 'https://github.com/DominikaK05/kucerova.5sk_projekt_FT_2026'
 </script>
 
