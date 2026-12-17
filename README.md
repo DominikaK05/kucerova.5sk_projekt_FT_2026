@@ -16,3 +16,4 @@ https://www.pinkonion.sk/nizkohistaminove/chutna-karfiolova-polievka/
 ARTICLES:
 
 https://moje-jedlo.sk/cukor-ktory-je-ten-naj/
+https://www.vitacelia.sk/n/8-najcastejsich-mytov-o-celiakii#
