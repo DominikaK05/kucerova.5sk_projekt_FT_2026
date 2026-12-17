@@ -340,64 +340,216 @@
   },
   {
     "id": 2,
-    "title": "5 rýchlych večerí do 20 minút",
-    "excerpt": "Keď nemáš čas ani chuť, tieto nápady ťa zachránia.",
-    "category": "Rýchle varenie",
-    "author": "Tomáš Baláž",
-    "date": "2026-11-20",
-    "readTime": 3,
+    "title": "8 najčastejších mýtov o celiakii",
+    "excerpt": "Okolo celiakie a bezlepkovej diéty existuje množstvo mýtov, a to aj napriek tomu, že v súčasnosti sa o tejto téme hovorí viac a viac.",
+    "category": "Celiakia",
+    "author": "vitacelia.sk",
+    "date": "2023-09-26",
+    "readTime": 10,
     "cover": {
-      "src": "images/articles/2.jpg",
-      "alt": "Rýchla večera na tanieri",
-      "source": "Unsplash / meno autora"
+      "src": "images/articles/2_head.jpg",
+      "alt": "Celiakia a mýty o nej",
+      "source": "Getty Images"
     },
     "content": [
       {
         "type": "text",
-        "text": "Rýchla večera nemusí byť nudná. Stačí mať doma pár základných surovín a vedieť ich spojiť."
+        "text": "Okolo celiakie a bezlepkovej diéty existuje množstvo mýtov, a to aj napriek tomu, že v súčasnosti sa o tejto téme hovorí viac a viac. V prípade, že vám celiakiu diagnostikovali len nedávno a vy ešte nie ste zorientovaní v danej problematike, študujete si zásady správneho stravovania a životosprávy, ľahko môžete naraziť na mylné predstavy o tomto ochorení a ostať zaskočení. Aké sú najčastejšie mýty o celiakii a aká je realita?"
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 1: Celiakia je len ľahká alergia na lepok"
       },
       {
         "type": "text",
-        "text": "Skús cestoviny s cesnakom a olejom, miešanicu z tofu, omeletu so zeleninou, wrap s hummusom alebo ryžu so zeleninou a vajíčkom."
+        "text": "Fakt: Alergia na lepok a celiakia sú dve rôzne poruchy, ktoré vyžadujú odlišný prístup k diagnostike i liečbe. Alergia na lepok je imunitná reakcia organizmu na lepok ako na cudzorodú látku. Imunitný systém produkuje protilátky proti lepku, čo vedie k alergickej reakcii. Na druhej strane celiakia je autoimunitná choroba, pri ktorej imunitný systém po konzumácii lepku útočí na vlastné bunky tenkého čreva. To spôsobuje zápal a poškodenie sliznice čreva, čo môže mať vážne následky pri vstrebávaní živín a spôsobiť rôzne zdravotné problémy."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 2: Celiakia postihuje iba tráviaci systém"
       },
       {
         "type": "text",
-        "text": "Veľa času ušetríš, ak si suroviny pripravíš vopred. Napríklad uvarená ryža vydrží v chladničke aj tri dni."
+        "text": "Fakt: Hoci sa celiakia prejavuje hlavne tráviacimi ťažkosťami, môže mať aj ďalšie symptómy a ovplyvňovať rôzne orgány a systémy v tele. Toto široké spektrum príznakov môže zahŕňať anémiu, únavu, kožné problémy, depresiu, poruchy menštruačného cyklu, neplodnosť a ďalšie zdravotné problémy."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 3: Celiakia je len detská choroba"
+      },
+      {
+        "type": "text",
+        "text": "Fakt: Celiakia sa často diagnostikuje v detstve, no môže sa vyvinúť aj u dospelých jedincov. To, že sa príznaky ochorenia u niekoho neobjavili už v detstve, neznamená, že nemá celiakiu. Tá môže vzniknúť v živote človeka kedykoľvek – od detstva až po stredný vek, ba dokonca môže byť diagnostikovaná aj u starších ľudí."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 4: Celiakia je zriedkavá choroba"
+      },
+      {
+        "type": "text",
+        "text": "Fakt: Celiakia je často 'poddiagnostikovaná' a podceňovaná, ale nie je zriedkavá. Podľa štúdií postihuje približne 1 % svetovej populácie, čo je pomerne vysoké číslo. Mnoho ľudí s celiakiou však zostáva nedetegovaných, pretože ich príznaky môžu byť nešpecifické alebo iba mierne."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 5: Celiakia je módna choroba a ľudia si ju len namýšľajú"
+      },
+      {
+        "type": "text",
+        "text": "Fakt: Celiakia je reálna autoimunitná choroba so závažnými dôsledkami pre postihnutých jedincov. Diagnóza celiakie sa potvrdzuje špecifickými laboratórnymi testami a biopsiou tenkého čreva. Konzumácia lepku u ľudí s celiakiou spôsobuje skutočné zdravotné problémy a poškodenie čreva."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 6: Celiakia môže byť liečená a vyliečená"
+      },
+      {
+        "type": "text",
+        "text": "Fakt: Momentálne neexistuje žiadny liek, ktorý by dokázal vyliečiť celiakiu. Jedinou efektívnou liečbou je striktná bezlepková diéta, ktorá vyžaduje úplné vynechanie lepku zo stravy. Dodržiavanie tejto diéty pomáha minimalizovať príznaky celiakie a obnovuje stav črevnej sliznice. Je dôležité uvedomiť si, že bezlepková diéta je doživotná a jej dodržiavanie je pre ľudí s celiakiou nevyhnutné. Aj malé množstvo lepku im totiž môže spôsobiť poškodenie črevnej sliznice a spustiť imunitnú reakciu."
+      },
+      {
+        "type": "text",
+        "text": "V súčasnosti prebiehajú výskumy a klinické skúšky s cieľom nájsť nové terapeutické možnosti pre celiakiu. Existujú niektoré lieky vo vývoji, ktoré by mohli pomôcť ľuďom s celiakiou lepšie zvládať lepok v strave, ale ich účinnosť ešte nie je definitívne potvrdená."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 7: Pri celiakii sa chudne"
+      },
+      {
+        "type": "text",
+        "text": "Fakt: Je pravda, že u niektorých jedincov s celiakiou dochádza k úbytku na váhe. Príčinou sú faktory ako malabsorpcia živín, tráviace ťažkosti, zápal a zmeny metabolizmu. Je však dôležité poznamenať, že nie všetci ľudia s celiakiou chudnú. Väčšina ľudí s celiakiou má normálnu hmotnosť alebo dokonca nadváhu. Samotná telesná hmotnosť by nemala byť smerodajná pri rozhodovaní sa, či byť alebo nebyť testovaný na celiakiu."
+      },
+      {
+        "type": "heading",
+        "text": "Mýtus 8: Bezlepková strava je vhodná pre každého"
+      },
+      {
+        "type": "text",
+        "text": "Fakt: Pre ľudí s celiakiou je bezlepková strava nevyhnutná, pretože lepok im spôsobuje zdravotné problémy. Lenže pre ľudí, ktorí celiakiu nemajú, nie je bezlepková strava lepšou a zdravšou voľbou. Obilniny obsahujúce lepok sú významným zdrojom vlákniny, vitamínov a minerálov, ktoré sú pre zdravý organizmus dôležité. Pre ľudí bez celiakie teda nie je nutné vynechať zo stravy lepok, pokiaľ naň nie sú alergickí alebo intolerantní."
+      },
+      {
+        "type": "text",
+        "text": "Vďaka vedeckým faktom, ktoré pomáhajú vyvracať mýty o celiakii, vieme lepšie porozumieť tomuto ochoreniu a zlepšiť informovanosť o ňom. Celiakia nie je len 'obyčajná' alergia na lepok, ale závažné autoimunitné ochorenie, ktoré môže mať vážne následky. Ak máte podozrenie na celiakiu alebo príznaky s ňou spojené, je dôležité vyhľadať odbornú lekársku pomoc. Len tak môžete začať s primeranou liečbou a žiť plnohodnotný a zdravý život."
       }
     ]
   },
   {
     "id": 3,
-    "title": "Čo robiť, keď máš doma len pár surovín",
-    "excerpt": "Ako vyčarovať jedlo z toho, čo ti zostalo v špajzi.",
-    "category": "Špajza",
-    "author": "Mia Kováčová",
-    "date": "2026-11-12",
-    "readTime": 5,
+    "title": "Staré pravidlo pri jedle dostáva nový význam. To, čo sme počúvali od detstva, môže mať podľa vedcov oveľa hlbší dôvod",
+    "excerpt": "Žuvanie je oveľa dôležitejšie, než si väčšina ľudí myslí. Vedci zisťujú, že nejde len o trávenie, ale aj o sýtosť, sústredenie a fungovanie mozgu.",
+    "category": "fakty",
+    "author": "Jana Bačová / pravda.sk",
+    "date": "2022-05-22",
+    "readTime": 20,
     "cover": {
-      "src": "images/articles/3.jpg",
-      "alt": "Police v špajzi",
-      "source": "Unsplash / meno autora"
+      "src": "images/articles/3_head.jpg",
+      "alt": "ilustračné foto",
+      "source": "Pixels"
     },
     "content": [
       {
         "type": "text",
-        "text": "Prázdna chladnička neznamená, že nemáš čo jesť. Dobrý základ špajze sú cestoviny, ryža, strukoviny, konzervy a korenie."
-      },
-      {
-        "type": "image",
-        "src": "images/articles/3-2.jpg",
-        "alt": "Konzervy a strukoviny",
-        "source": "Unsplash / meno autora",
-        "caption": "Strukoviny a konzervy vydržia v špajzi celé mesiace."
+        "text": "Žuvanie je jedna z vecí, ktoré robíme automaticky a bez veľkého premýšľania. Väčšina ľudí rieši skôr to, čo má na tanieri, než to, ako rýchlo jedlo zje a či ho vôbec poriadne prežuje."
       },
       {
         "type": "text",
-        "text": "Začni tým, čo sa pokazí ako prvé, a dopĺňaj to tým, čo vydrží dlhšie. Z jednej cibule, konzervy paradajok a cestovín vznikne plnohodnotné jedlo."
+        "text": "Vedci však upozorňujú, že práve tento jednoduchý pohyb čeľuste môže mať pre telo širší význam. Pomáha pripraviť potravu na trávenie, môže ovplyvniť pocit hladu a sýtosti a výskumy sa čoraz viac pozerajú aj na jeho súvislosť s mozgom, pamäťou či stresom."
       },
       {
         "type": "text",
-        "text": "V našej aplikácii môžeš zadať, čo máš doma, a ukáže ti recepty, ktoré z toho vieš uvariť."
+        "text": "Neznamená to, že by sme mali každé sústo počítať ako matematickú úlohu. Skôr ide o pripomenutie, že pomalšie a vedomejšie jedenie môže byť pre telo prirodzenejšie než rýchle hltanie jedla medzi povinnosťami."
+      },
+      {
+        "type": "heading",
+        "text": "Žuvanie je starý mechanizmus, ktorý sme si trochu zjednodušili"
+      },
+      {
+        "type": "text",
+        "text": "Kedysi ľudia jedli úplne inú potravu než dnes. Nebola tak mäkká, upravená ani spracovaná, preto museli čeľuste a zuby odvádzať omnoho viac práce. Tvrdšie plody, vláknité rastliny či iná náročnejšia strava si vyžadovali dlhšie a silnejšie žuvanie."
+      },
+      {
+        "type": "text",
+        "text": "Evolučný a ekologický biochemik Adam van Casteren pripomína, že žuvací aparát sprevádza ľudí a zvieratá od pradávna. „Majú zuby a čeľuste už milióny rokov,“ uviedol Casteren pre portál BBC."
+      },
+      {
+        "type": "text",
+        "text": "Ako sa menilo prostredie, menila sa aj potrava našich predkov. Van Casteren vysvetľuje, že hominíny sa postupne museli prispôsobiť tomu, že jedli „mechanicky náročnejšou potravou,“ hovorí Van Casteren. Aj preto sa vyvíjali väčšie stoličky, čeľuste a svaly, ktoré dokázali potravu spracovať."
+      },
+      {
+        "type": "text",
+        "text": "Dnešný človek už takúto námahu nepotrebuje v rovnakej miere. Varenie, nástroje, poľnohospodárstvo a moderné spracovanie jedla výrazne znížili čas, ktorý trávime žuvaním. Kým človek žuje približne 35 minút denne, niektoré veľké ľudoopy tým strávia celé hodiny."
+      },
+      {
+        "type": "text",
+        "text": "Napriek tomu zostáva úloha žuvania veľmi dôležitá. „My cicavce sme takí zložití žuvači, pretože chceme z potravy získať čo najviac energie na pohon nášho teplokrvného metabolizmu,“ hovorí Van Casteren."
+      },
+      {
+        "type": "heading",
+        "text": "Ústa pripravujú jedlo skôr, než začne pracovať žalúdok"
+      },
+      {
+        "type": "text",
+        "text": "Keď jedlo dôkladne prežujeme, nerozbijeme ho len na menšie kúsky. Zároveň ho premiešame so slinami a telo dostane prvý signál, že sa má pripraviť na trávenie. Preto sa žuvanie považuje za začiatok celého tráviaceho procesu."
+      },
+      {
+        "type": "text",
+        "text": "„Je to prvá fáza trávenia,“ hovorí Andries van der Bilt, priekopník v oblasti orálnej fyziológie a žuvania, ktorý viac ako tri desaťročia pracoval ako výskumník v Univerzitnom lekárskom centre Utrecht v Holandsku."
+      },
+      {
+        "type": "text",
+        "text": "Sliny obsahujú enzýmy, ktoré začínajú rozkladať niektoré zložky potravy už v ústach. Pri žuvaní sa zároveň aktivuje črevo aj pankreas, aby boli pripravené pokračovať v spracovaní jedla ďalej v tele. „Ak nežujete, črevo nie je pripravené na spracovanie potravy,“ hovorí Trulsson."
+      },
+      {
+        "type": "text",
+        "text": "Menšie kúsky potravy majú väčší povrch, takže tráviace šťavy na ne pôsobia účinnejšie. Ak človek prehĺta veľké kusy, môžu sa v čreve zdržať dlhšie a prispieť k pocitu plnosti, nafukovaniu alebo zápche."
+      },
+      {
+        "type": "text",
+        "text": "Dôkladnejšie žuvanie môže telu pomôcť najmä takto:"
+      },
+      {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "potrava sa ľahšie prehĺta,",
+        "sliny a enzýmy začnú pracovať skôr,",
+        "trávenie môže byť plynulejšie,",
+        "živiny sa môžu lepšie uvoľniť,",
+        "človek má viac času zaregistrovať sýtosť."
+      ]
+      },
+      {
+        "type": "text",
+        "text": "Práve pocit sýtosti je dôležitý. Telo potrebuje určitý čas, aby do mozgu dorazil signál, že už má dosť. Aj preto štúdie naznačujú, že ľudia pri dôkladnejšom žuvaní môžu zjesť menej jedla a cítiť sa sýtejší dlhší čas."
+      },
+      {
+        "type": "heading",
+        "text": "Žuvanie môže súvisieť aj s pamäťou, bdelosťou a stresom"
+      },
+      {
+        "type": "text",
+        "text": "Vedcov dnes nezaujíma iba trávenie. Čoraz viac skúmajú aj to, či pohyb čeľuste a stav chrupu nesúvisia s fungovaním mozgu. Orofaciálny neurovedec Abhishek Kumar hovorí, že v tejto oblasti rastie záujem o prepojenie medzi hryzením a mozgom."
+      },
+      {
+        "type": "text",
+        "text": "„Rastúci záujem o „os hryzenie-mozog“, ktorá naznačuje, že žuvanie priamo súvisí so zdravím mozgu,“ hovorí Kumar. Výskumy sa pozerajú napríklad na to, či horšia schopnosť žuť alebo strata zubov nemôžu súvisieť s horšími výsledkami v pamäťových testoch či s vyšším rizikom demencie."
+      },
+      {
+        "type": "text",
+        "text": "Jedným z možných vysvetlení je prekrvenie. Pri žuvaní sa zapájajú svaly, cievy aj nervové dráhy a časť odborníkov predpokladá, že tento pohyb môže podporovať prietok krvi do mozgu. „Teória hovorí, že žuvanie funguje ako pumpa, ktorá pumpuje krv do mozgu,“ vysvetľuje Trulsson."
+      },
+      {
+        "type": "text",
+        "text": "Práve preto sa skúma aj to, či oprava chrupu môže pomôcť ľuďom, ktorí majú s jedlom a žuvaním problém. Trulssonov tím sleduje pacientov, ktorým nahrádzajú chýbajúce zuby implantátmi, a porovnáva ich mozgové funkcie pred zákrokom a po ňom. „Nebolo by naozaj skvelé, keby sa dal mozog rehabilitovať rehabilitáciou chrupu?“ hovorí Trulsson, ktorý doteraz do svojej štúdie zapojil viac ako 80 pacientov."
+      },
+      {
+        "type": "text",
+        "text": "Žuvanie sa spája aj s krátkodobou bdelosťou. Niektoré štúdie pri žuvaní žuvačky zaznamenali mierne zlepšenie pozornosti počas náročnejších úloh, hoci účinok podľa odborníkov pravdepodobne netrvá dlho. Pri podobných výskumoch však treba brať do úvahy aj to, kto ich financoval, pretože časť z nich podporili výrobcovia žuvačiek."
+      },
+      {
+        "type": "text",
+        "text": "Pri strese sú výsledky ešte opatrnejšie. Niektoré pokusy naznačili, že žuvanie môže znížiť úzkosť alebo hladinu stresu, inde bol účinok slabý alebo nejasný. Výskumník Jianshe Chen preto upozorňuje, že dôkazy sú zatiaľ „rozptýlené“ a chýbajú rozsiahlejšie systematické štúdie."
+      },
+      {
+        "type": "text",
+        "text": "Najpraktickejší záver je teda jednoduchý: netreba sa vracať k extrémom Horacea Fletchera a počítať stovky prežutí. Stačí jesť pokojnejšie, potravu nehltať a vnímať, kedy je sústo pripravené na prehltnutie. „Žujte normálnym spôsobom, kým nebudete mať pocit, že môžete prehĺtať, čo sa bude u každého človeka líšiť,“ hovorí Van der Bilt. „Len si vychutnajte jedlo.“"
       }
     ]
   }
