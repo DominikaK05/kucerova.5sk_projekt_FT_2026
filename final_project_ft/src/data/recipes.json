@@ -360,5 +360,116 @@
     "steps": [
       "Pečivo rozdelíme na polovicu a podľa chuti mierne opečieme v toasteri alebo na panvici, aby bolo chrumkavé. Na teplé pečivo natrieme kozie maslo a na spodnú časť položíme plátky morčacej šunky a kozieho syra. Figy nakrájame na tenké plátky a poukladáme ich na syr. Celé raňajky ozdobíme klíčkami a jemne pokvapkáme balzamikom."
     ]
+  },
+  {
+    "id": 13,
+    "name": "Spätzle s bravčovým mäsom a šampiňónmi",
+    "time": 60,
+    "servings": "4",
+    "difficulty": 1,
+    "popularity": 74,
+    "category": "hlavné jedlá",
+    "tastes": ["slané", "umami"],
+    "ingredients": [
+      { "name": "smotana na šľahanie", "amount": "180 ml", "text": "smotany na šľahanie" },
+      { "name": "cibuľa", "amount": "1 ks", "text": "väčšiu cibuľu" },
+      { "name": "bravčové mäso", "amount": "500 g", "text": "bravčového filé" },
+      { "name": "spätzle ", "amount": "400 g" },
+      { "name": "šampinňóny", "amount": "500 g", "text": "šampiňónov" },
+      { "name": "soľ", "amount": " " },
+      { "name": "voda", "amount": "75 ml", "text": "vody" },
+      { "name": "čierne korenie", "amount": " " },
+      { "name": "olivový olej", "amount": "100 ml", "text": "olivového oleja" }
+    ],
+    "allergens": ["lepok"],
+    "tags": ["bezlepkové"],
+    "steps": [
+      "Spätzle uvaríme v osolenej vode podľa návodu na obale. Bravčové plátky umyjeme, osušíme a nakrájame na rezančeky, osolíme a okoreníme. Cibuľu nakrájame najemno, šampiňóny nakrájame na štvrtiny alebo osminky.",
+      "Na panvici zohrejeme 50 ml olivového oleja a bravčové rezančeky opečieme zo všetkých strán asi 3 minúty. Dáme ich bokom na tanier a prikryjeme alobalom. Do panvice s výpekom pridáme opäť trochu oleja a nadrobno nakrájanú cibuľku a šampiňóny a restujeme asi 5 minút. Podlejeme vodou, necháme prevrieť, pridáme smotanu a zredukujeme. Do omáčky na záver pridáme opečené mäso aj so šťavou, ktorú pustilo a premiešame."
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Jablkové taštičky",
+    "time": 60,
+    "servings": "8",
+    "difficulty": 1,
+    "popularity": 74,
+    "category": "dezerty",
+    "tastes": ["sladké"],
+    "ingredients": [
+      { "name": "maslo", "amount": "20 g", "text": "masla" },
+      { "name": "lístkové cesto", "amount": " " },
+      { "name": "trstinový cukor", "amount": "2-3 PL", "text": "trstinového cukru" },
+      { "name": "škorica", "amount": " " },
+      { "name": "jablko", "amount": "3 ks", "text": "jablká" },
+      { "name": "NA POLEVU", "amount": " " },
+      { "name": "citrón", "amount": " ", "text": "šťavu z ½ citróna" },
+      { "name": "práškový cukor", "amount": "5 PL", "text": "práškového cukru" }
+    ],
+    "allergens": ["lepok", "sacharóza", "laktóza"],
+    "tags": [ ],
+    "steps": [
+      "Jablká ošúpeme a nakrájame na malé kocky. V panvici roztopíme maslo a pridáme cukor a jablká. Dochutíme škoricou, pár minút podusíme a necháme skaramelizovať. Jablkovú plnku necháme úplne vychladnúť.",
+      "Lístkové cesto rozbalíme a rozdelíme na 8 rovnakých štvorcov. Do každého dáme lyžicu plnky a po uhlopriečke preložíme. Okraje zatlačíme vidličkou. Pečieme pri 180 °C cca 25 - 30 minút dozlatista.",
+      "Pripravíme si polevu - citrónovú šťavu vymiešame s cukrom. Množstvo cukru závisí od množstva šťavy. Poleva by mala byť tekutá, ale nie príliš, aby z taštičiek nestiekla a stihla zaschnúť. Ešte teplé taštičky polejeme polevou."
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Chrumkavé zemiakové čipsy s pikantnou omáčkou salsa",
+    "time": 15,
+    "servings": "4",
+    "difficulty": 1,
+    "popularity": 74,
+    "category": "občerstvenie",
+    "tastes": ["slané", "štiplavé"],
+    "ingredients": [
+      { "name": "paradajky", "amount": "250 g", "text": "koktailových paradajok" },
+      { "name": "limetka", "amount": " ", "text": "šťavu z ½ limetky" },
+      { "name": "soľ", "amount": " " },
+      { "name": "korenie", "amount": " " },
+      { "name": "šalotky", "amount": "2 ks" },
+      { "name": "zemiaky", "amount": "500 g", "text": "zemiakov" },
+      { "name": "mletá paprika", "amount": " " },
+      { "name": "olivový olej", "amount": "1 PL", "text": "olivového oleja" },
+      { "name": "chilli paprička", "amount": "1 ks" }
+    ],
+    "allergens": [ ],
+    "tags": ["bezlepkové", "bezlaktózové"],
+    "steps": [
+    "Koktailové paradajky umyjeme, rozpolíme, odstránime jadrovník a nakrájame na drobné kocky. Šalotku ošúpeme a tiež nakrájame na drobné kocky. Čili papričku umyjeme, rozrežeme pozdĺžne na polovicu, odstránime semienka a nakrájame na veľmi tenké pásiky. Potom všetko spolu zmiešame, dochutíme soľou a korením a krátko rozmixujeme. Omáčku ochutíme limetkovou šťavou.",
+    "Zemiaky umyjeme, ošúpeme a nakrájame na tenké plátky. Plátky osušíme a posypeme soľou a mletou paprikou. Vrchnú časť plátkov zemiakov veľmi jemne potrieme olivovým olejom.",
+    "Plátky zemiakov ohrievame na plochom tanieri v mikrovlnnej rúre pri výkone asi 600 W po dobu 3 minút z každej strany a podávame ich ešte teplé s omáčkou salsa."
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Halászlé",
+    "time": 60,
+    "servings": "4",
+    "difficulty": 2,
+    "popularity": 74,
+    "category": "polievky",
+    "tastes": ["slané", "umami"],
+    "ingredients": [
+      { "name": "ryby", "amount": "1 kg", "text": "ryby (mäso + odrezky)" },
+      { "name": "cesnak", "amount": "2 ks" },
+      { "name": "paradajky", "amount": "1 ks", "text": "veľká paradajka" },
+      { "name": "sladká paprika", "amount": "2 PL" },
+      { "name": "zemiaky", "amount": "2 ks" },
+      { "name": "soľ", "amount": " " },
+      { "name": "korenie", "amount": " " },
+      { "name": "voda", "amount": "1 ½-2 L", "text": "vody" },
+      { "name": "paprika", "amount": "1 ks" }
+    ],
+    "allergens": ["ryby"],
+    "tags": ["bezlepkové", "bezlaktózové"],
+    "steps": [
+    "Zeleninu nakrájame na kocky. Cesnak roztlačíme hranou noža. Na spodok hrnca dáme filety alebo podkovičky z rýb, na ne dáme nakrájanú zeleninu (okrem zemiakov a jednej cibule) osolíme, okoreníme necháme odstáť.",
+    "Do gázy dáme zvyšky rýb (odrezky, plutvy, chvost a hlavu).",
+    "Na spodok druhého hrnca dáme nadrobno nakrájanú cibuľu, pridáme rybu (gázu môžeme do hrnca zavesiť pomocou varechy), zalejeme vodou a počkáme, kým zovrie. Po zovretí pridáme sladkú papriku rozmiešanú v troche vody. Varíme približne 2-3 hodiny. Vývarom potom zalejeme navrstvenú rybu a zeleninu. pridáme aj na kocky nakrájané zemiaky a varíme približne 20-30 minút, kým zemiaky a zelenina nezmäknú.",
+    "Podávame s čerstvým pečivom."
+    ]
   }
 ]
